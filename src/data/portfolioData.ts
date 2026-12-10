@@ -2,7 +2,7 @@ export const personalInfo = {
   name: 'Abhinav Tarigoppula',
   headline: 'I build AI systems that hold up in production, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Three AI internships including PwC, a fine-tuned vision-language model, a multi-agent system, and 51 bug fixes merged across 31 open-source orgs, including unsloth, pydantic, Black, asyncpg, redis-py, Celery and HuggingFace.',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a fine-tuned vision-language model, a multi-agent system, and 51 bug fixes merged across 31 open-source orgs, including unsloth, pydantic, Black, asyncpg, redis-py, Celery and HuggingFace.',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
@@ -31,7 +31,7 @@ export const stats = [
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
   'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Every one came with a regression test and went through the maintainers\' review.',
-  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
+  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 
 export const whatIDo = [
