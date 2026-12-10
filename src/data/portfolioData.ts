@@ -31,7 +31,7 @@ export const stats = [
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
   'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Every one came with a regression test and went through the maintainers\' review.',
-  "Alongside that I've shipped ML in three internships (PwC, AVAIntern, OneStop AI), had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
+  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 
 export const whatIDo = [
@@ -111,6 +111,22 @@ export const education = [
 ];
 
 export const career = [
+  {
+    role: 'AI Product Engineer Intern',
+    company: 'Tradesmetrix',
+    program: 'AI trading analytics, FinTech SaaS',
+    logo: '/logos/tradesmetrix.png',
+    period: 'Jun 2026 – Dec 2026',
+    type: 'Remote',
+    points: [
+      "Built LLM features for an AI trading-journal and analytics platform: chat over a trader's own history, per-trade analysis and pattern insights.",
+      'Contributed to Sticky AI, a coaching assistant that reviews past trades and flags repeat mistakes such as overtrading, revenge trading and holding losers too long.',
+      'Cleaned and validated broker and CSV trade data and shaped it into model context; wrote prompts with structured outputs.',
+      'Checked responses against the source data and edge cases to cut unsupported answers; integrated LLM APIs with error handling.',
+      'Worked with the product team on user flows, debugging and release support.',
+    ],
+    tech: ['LLM APIs', 'Prompt engineering', 'Data pipelines', 'Backend'],
+  },
   {
     role: 'AI & Data Advisory Intern',
     company: 'PwC',
