@@ -128,6 +128,20 @@ export const career = [
     tech: ['LLM APIs', 'Prompt engineering', 'Data pipelines', 'Backend'],
   },
   {
+    role: 'Undergraduate Research Assistant',
+    company: 'GITAM University',
+    program: 'Machine Learning, Ensemble Learning, Explainable AI',
+    logo: '/logos/gitam.png',
+    period: '2025 – Present',
+    type: 'On-campus · Supervisor: Dr. Chandrakanta Mahanty',
+    points: [
+      'Main project: a student-performance prediction study using ensemble methods and explainable AI, accepted at IEEE ISED 2026, NIT Warangal.',
+      'Implemented and evaluated Random Forest, Logistic Regression, XGBoost and voting ensembles on academic and behavioural datasets.',
+      'Compared models with accuracy, precision, recall, F1 and ROC-AUC; handled preprocessing, experiment design, analysis and documentation.',
+    ],
+    tech: ['Ensemble learning', 'Explainable AI', 'scikit-learn', 'XGBoost'],
+  },
+  {
     role: 'AI & Data Advisory Intern',
     company: 'PwC',
     program: 'Launchpad Advisory Program',
