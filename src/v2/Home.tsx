@@ -398,7 +398,7 @@ export default function Home() {
           <ul className="v2-papers">
             {research.map(r => (
               <li key={r.title}>
-                <span className={`v2-status ${/published|accepted/i.test(r.status) ? 'ok' : ''}`}>{r.status}</span>
+                <span className={`v2-status ${/published|presented|accepted/i.test(r.status) ? 'ok' : ''}`}>{r.status}</span>
                 <div>
                   <h3>{'url' in r && r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}</h3>
                   <p className="v2-dim">{r.venue} · {r.authors}</p>

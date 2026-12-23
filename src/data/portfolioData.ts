@@ -31,7 +31,7 @@ export const stats = [
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
   'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
-  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
+  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 
 export const whatIDo = [
@@ -136,7 +136,7 @@ export const career = [
     period: '2025 – Present',
     type: 'On-campus · Supervisor: Dr. Chandrakanta Mahanty',
     points: [
-      'Main project: a student-performance prediction study using ensemble methods and explainable AI, accepted at IEEE ISED 2026, NIT Warangal.',
+      'Main project: a student-performance prediction study using ensemble methods and explainable AI, presented at IEEE ISED 2026, NIT Warangal.',
       'Implemented and evaluated Random Forest, Logistic Regression, XGBoost and voting ensembles on academic and behavioural datasets.',
       'Compared models with accuracy, precision, recall, F1 and ROC-AUC; handled preprocessing, experiment design, analysis and documentation.',
     ],
@@ -356,7 +356,7 @@ export const openSource = {
 
 export const researchStats = [
   { num: '9', label: 'research works' },
-  { num: '1', label: 'accepted at IEEE' },
+  { num: '1', label: 'presented at IEEE' },
   { num: '7', label: 'as first author' },
 ];
 
@@ -400,7 +400,7 @@ export const research = [
   {
     title: 'Machine Learning-Based Student Performance Prediction: A Comparative Study Using Ensemble Methods and Explainable AI',
     venue: 'IEEE ISED 2026 · NIT Warangal',
-    status: 'Accepted',
+    status: 'Presented',
     authors: 'Second author of six, with D. Jaggupalli and C. Mahanty',
     summary: 'Compares ensemble models for predicting student performance and uses SHAP so the drivers behind each prediction can be inspected rather than trusted blindly.',
     tags: ['Ensemble methods', 'Explainable AI', 'SHAP'],
@@ -449,10 +449,10 @@ export const achievements = [
   },
   {
     icon: 'paper',
-    title: 'Paper accepted at IEEE ISED 2026',
+    title: 'Paper presented at IEEE ISED 2026',
     org: 'NIT Warangal',
     year: '2026',
-    description: 'Ensemble ML with SHAP explainability for student performance prediction, accepted for the IEEE conference proceedings.',
+    description: 'Ensemble ML with SHAP explainability for student performance prediction, presented at the conference and accepted for the IEEE proceedings.',
   },
   {
     icon: 'git',

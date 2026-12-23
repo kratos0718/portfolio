@@ -28,7 +28,7 @@ export default function Research() {
         {research.map(r => (
           <li key={r.title} className="card paper">
             <div className="paper-top">
-              <span className={`status status-${r.status === 'Accepted' || r.status === 'Published' ? 'ok' : 'wip'}`}>{r.status}</span>
+              <span className={`status status-${r.status === 'Presented' || r.status === 'Published' ? 'ok' : 'wip'}`}>{r.status}</span>
               <span className="paper-venue">{r.venue}</span>
             </div>
             <h3 className="item-title">{r.title}</h3>
