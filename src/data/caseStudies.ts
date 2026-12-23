@@ -5,6 +5,7 @@
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
+  | { type: 'code'; text: string }
   | { type: 'table'; head: string[]; rows: string[][] };
 
 export interface CaseStudy {

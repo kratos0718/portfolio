@@ -161,7 +161,6 @@ export default function Home() {
   const role = useTyped(roles);
   const time = useClock();
   const caseFor = (title: string) => caseStudies.find(s => s.title.toLowerCase() === title.toLowerCase());
-  const article = articles[0];
 
   return (
     <div className="v2">
@@ -411,11 +410,12 @@ export default function Home() {
           </ul>
         </Section>
 
-        {article && (
+        {articles.length > 0 && (
           <>
             <Sep />
             <Section id="writing" title="Writing">
-              <a className="v2-article" href={`/writing/${article.slug}/`}>
+              {articles.map(article => (
+              <a key={article.slug} className="v2-article" href={`/writing/${article.slug}/`}>
                 <FiFileText size={18} />
                 <span>
                   <strong>{article.title}</strong>
@@ -423,6 +423,7 @@ export default function Home() {
                 </span>
                 <FiArrowUpRight size={16} />
               </a>
+              ))}
             </Section>
           </>
         )}

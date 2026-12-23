@@ -10,6 +10,7 @@ import './v2.css';
 
 export function BlockView({ block }: { block: Block }) {
   if (block.type === 'p') return <p>{block.text}</p>;
+  if (block.type === 'code') return <pre className="v2-codeblock"><code>{block.text}</code></pre>;
   if (block.type === 'list') {
     return <ul>{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
   }

@@ -13,10 +13,98 @@ export interface Article {
   keywords: string[];
   published: string;
   readingMinutes: number;
+  data?: string; // repository with the article's data and code
   sections: { heading: string; blocks: Block[] }[];
 }
 
 export const articles: Article[] = [
+  {
+    slug: 'async-mcp-tools-freeze-servers',
+    title: 'One async tool can freeze your whole MCP server',
+    tagline: 'I checked 134 popular Python projects with async MCP tools. In at least 26, one slow call makes every other request wait',
+    metaTitle: 'One async tool can freeze your whole MCP server: a study of 134 Python projects',
+    metaDescription:
+      'A blocking call inside an async def tool stops every other request to an MCP server. At least 26 of 134 popular Python projects have one. How to find it and fix it in FastMCP and the official SDK.',
+    keywords: ['MCP', 'Model Context Protocol', 'FastMCP', 'MCP server', 'Python', 'asyncio', 'event loop', 'blocking call', 'AI agents', 'codehound'],
+    published: '2026-12-23',
+    readingMinutes: 5,
+    data: 'https://github.com/kratos0718/mcp-async-study',
+    sections: [
+      {
+        heading: 'The bug',
+        blocks: [
+          { type: 'p', text: 'MCP servers give AI agents their tools: search the docs, query the database, open a ticket. In Python, a tool is a function with a decorator. This one looks fine:' },
+          { type: 'code', text: '@mcp.tool()\nasync def get_page(url: str) -> str:\n    return requests.get(url).text' },
+          { type: 'p', text: 'It works in every test, because a test calls one tool at a time. But requests.get is a blocking call, and an async function runs on the event loop, the single thread that handles everything the server does. Until the page has loaded, the server can\'t answer anyone else. It can\'t even answer a ping.' },
+          { type: 'p', text: 'I wanted to know how often this happens in real projects, so I scanned the popular ones. Every project I count as having the bug was then checked against its source code.' },
+        ],
+      },
+      {
+        heading: 'How long everyone else waits',
+        blocks: [
+          { type: 'p', text: 'First I measured it. I started one tool that takes a second, sent 20 quick requests at the same moment, and timed the quick ones. Each number is the middle of five runs, in milliseconds.' },
+          {
+            type: 'table',
+            head: ['The slow tool', 'SDK 1.30', 'SDK 2.4', 'FastMCP 2.14', 'FastMCP 4.2'],
+            rows: [
+              ['def, blocking code', '1021', '6', '1021', '6'],
+              ['async def, blocking code', '1022', '1008', '1014', '1012'],
+              ['async def, awaits', '14', '2', '8', '6'],
+            ],
+          },
+          { type: 'p', text: 'Look at the first two rows. In older versions, both kinds of tool froze the server. FastMCP 3.0 (February 2026) and version 2.0 of the official SDK (July 2026) fixed that for plain def tools by running each one in a worker thread. An async def tool still runs on the event loop, because async is a promise that the function will give up control while it waits.' },
+          { type: 'p', text: 'So with a current version, taking the word async off that first example fixes it.' },
+        ],
+      },
+      {
+        heading: 'What I found in 134 projects',
+        blocks: [
+          { type: 'p', text: 'I took every Python project on GitHub that matches "mcp server" and has more than 300 stars. There are 291. Of those, 134 define async MCP tools, 5,488 tools in total.' },
+          {
+            type: 'list',
+            items: [
+              'In 26 of the 134 projects (19%), at least one async tool blocks the server in normal use. The exact code location of each is in the repository.',
+              '1,358 of the async tools (25%) never await anything. They get nothing from being async, and they lose the worker thread. They\'re in 57 projects, but five large projects have 77% of them, and more than half of the 134 projects have none.',
+              'The causes are ordinary: requests, subprocess.run, time.sleep, and the synchronous clients for Redis, SQL Server and AWS. Some of the 26 are official servers from large companies.',
+            ],
+          },
+          { type: 'p', text: 'The scan used the rules from codehound, the static analyzer I wrote, and followed calls from each tool into its helper functions. That matters, because the blocking call is usually not in the tool itself. In one project, 22 tools all go through the same helper, and the helper uses requests.' },
+        ],
+      },
+      {
+        heading: 'What the scanner got wrong',
+        blocks: [
+          { type: 'p', text: 'The scanner also flagged 26 projects, but not the same 26. Checked against the source, 15 were real problems in normal use. Five block only on the first call and then use a cache. Five were too rare or too short to matter, such as a 10 ms wait when a file is locked. One couldn\'t be confirmed. Those last 11 aren\'t in the count.' },
+          { type: 'p', text: 'It also missed a lot. As a second check, I took one random tool from each of the 57 projects with async tools that never await. 21 of them did slow outside work, and the scanner had caught only 5 of those 21. It doesn\'t know every library, and it can\'t trace every call. This check added 11 projects. So 19% is a minimum.' },
+        ],
+      },
+      {
+        heading: 'How to fix yours',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'If the tool never awaits, write def instead of async def. You need FastMCP 3 or later, or SDK 2 or later.',
+              'If you use the low-level Server class with @server.call_tool(), keep async def. The SDK awaits that handler, so a plain def fails. Move the slow work to a thread.',
+              'If a tool awaits something and also has to call blocking code, move the blocking part to a thread with await asyncio.to_thread(...).',
+              'If there is an async client, such as httpx.AsyncClient or redis.asyncio, use it and await it.',
+              'On an older version, a def tool blocks too, so use one of the last two options or upgrade.',
+            ],
+          },
+          { type: 'code', text: '# current versions: runs in a worker thread\n@mcp.tool()\ndef get_page(url: str) -> str:\n    return requests.get(url, timeout=10).text\n\n# any version\n@mcp.tool()\nasync def get_page(url: str) -> str:\n    async with httpx.AsyncClient() as client:\n        return (await client.get(url)).text' },
+          { type: 'p', text: 'Be careful with one thing. Plain def tools can run at the same time in different threads, so objects they share have to be safe to use that way. A sqlite3 connection opened in another thread will raise an error, for example.' },
+          { type: 'p', text: 'To check your own server, clone the repository linked below, run pip install -r requirements.txt, then python study.py path/to/server. It lists the async tools that reach a blocking call and the ones that never await.' },
+        ],
+      },
+      {
+        heading: 'Limits',
+        blocks: [
+          { type: 'p', text: 'The findings come from the source code; I didn\'t run the 26 projects. 202 files couldn\'t be parsed and were skipped. In my timing test the client and server share one process, so real network time comes on top. One very large project has 1,166 of the async tools; without it, 21% never await instead of 25%. Many async tools that never await only do quick work in memory, and those are harmless. And if your server runs on your own machine for one user, the damage is smaller: parallel tool calls, pings and cancellations wait, but nobody else does.' },
+          { type: 'p', text: 'The repository has the scanner, the timing test, the exact commit of every project, and the code location of every finding, including the ones that aren\'t in the count.' },
+        ],
+      },
+    ],
+  },
   {
     slug: 'five-bug-patterns-in-python-ai-infrastructure',
     title: 'Five bug patterns I keep finding in Python AI infrastructure',

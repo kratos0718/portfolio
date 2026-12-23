@@ -516,6 +516,7 @@ details[open] .v2-chev { transform: rotate(180deg); }
 .v2-prose ul { margin-top: 12px; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.7; color: #C8C8C8; }
 .v2-prose li::marker { color: var(--v2-text-3); }
 .v2-prose a { text-decoration: underline; text-decoration-color: var(--v2-line-2); text-underline-offset: 3px; }
+.v2-codeblock { margin-top: 16px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--v2-line); border-radius: 12px; background: var(--v2-panel); color: var(--v2-text); font: 13.5px/1.65 var(--v2-mono); }
 .v2-table { margin-top: 16px; overflow-x: auto; border: 1px solid var(--v2-line); border-radius: 12px; background: var(--v2-panel); }
 .v2-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .v2-table th, .v2-table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--v2-line); white-space: nowrap; }
