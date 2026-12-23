@@ -26,7 +26,7 @@ const projectImages: Record<string, string> = {
   SoulSync: '/projects/soulsync.jpg',
 };
 
-const roles = ['AI Engineer', 'Open-source contributor', 'IEEE author', 'Bug hunter'];
+const roles = ['AI Engineer', 'Builds LLM agents and evals', 'Open-source contributor', 'IEEE author', 'Bug hunter'];
 
 function useTyped(words: string[]) {
   const [text, setText] = useState(words[0]);
@@ -323,7 +323,7 @@ export default function Home() {
 
         <Section id="open-source" title="Open source" aside={<a className="v2-more" href="/open-source/">All {openSource.all.length} PRs <FiArrowUpRight size={14} /></a>}>
           <p className="v2-lead">
-            <strong>{stats[0].num} pull requests merged</strong> across <strong>{stats[1].num} organisations</strong> with <strong>{stats[2].num} combined stars</strong>. Mostly real bug fixes (event-loop blocking, leaked connections, shared mutable state), each with a regression test and reviewed by the project's maintainers.
+            <strong>{stats[0].num} pull requests merged</strong> across <strong>{stats[1].num} organisations</strong> with <strong>{stats[2].num} combined stars</strong>. Mostly real bug fixes (event-loop blocking, leaked connections, shared mutable state), most with a regression test, all reviewed by the project's maintainers.
           </p>
           <div className="v2-marquee" aria-hidden="true">
             <ul>

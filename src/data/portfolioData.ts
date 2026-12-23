@@ -1,14 +1,14 @@
 export const personalInfo = {
   name: 'Abhinav Tarigoppula',
-  headline: 'I build AI systems that hold up in production, and fix the open-source libraries they run on.',
+  headline: 'I build LLM agents, measure whether they work, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a fine-tuned vision-language model, a multi-agent system, and 51 bug fixes merged across 31 open-source orgs, including unsloth, pydantic, Black, asyncpg, redis-py, Celery and HuggingFace.',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 53 pull requests merged across 32 open-source orgs, including JAX, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
   resumeUrl: '/ABHINAV_RESUME.pdf',
-  now: 'Fixing edge cases in JAX, dask and pyfakefs found by differential testing against NumPy, SciPy and the real OS.',
-  updated: 'November 2026',
+  now: 'Fixes under review in OpenCLIP, XGBoost, Pyro and sentence-transformers.',
+  updated: 'December 2026',
 };
 
 export const socials = {
@@ -20,26 +20,26 @@ export const socials = {
   scholar: 'https://scholar.google.com/citations?user=2LcRmRcAAAAJ',
 };
 
-// Checked 2026-11-12 with `gh search prs --author kratos0718 --merged`, own repos excluded.
+// Checked 2026-12-23 with `gh search prs --author kratos0718 --merged`, own repos excluded.
 export const stats = [
   { num: '53', label: 'PRs merged upstream' },
-  { num: '31', label: 'open-source orgs' },
+  { num: '32', label: 'open-source orgs' },
   { num: '400k+', label: 'combined GitHub stars' },
-  { num: '3', label: 'AI internships' },
+  { num: '4', label: 'AI internships' },
 ];
 
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
-  'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Every one came with a regression test and went through the maintainers\' review.',
+  'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
   "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, had a paper accepted at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 
 export const whatIDo = [
   {
-    title: 'LLM, RAG & agents',
+    title: 'LLM agents, RAG & evals',
     accent: '#A78BFA',
     proof: { num: '4', label: 'cooperating agents in AgentDesk' },
-    points: ['Multi-agent systems with validated tool calls', 'RAG that cites its sources', 'Prompt-injection and PII guardrails', 'Eval harnesses that catch regressions'],
+    points: ['Multi-agent systems with validated tool calls', 'RAG that cites its sources', 'Prompt-injection and PII guardrails', 'Eval sets for tool choice, grounding and attack refusals'],
   },
   {
     title: 'Model training & fine-tuning',
@@ -74,14 +74,15 @@ export const skillGroups = [
     { name: 'Pandas', icon: 'pandas', color: '#E70488' },
   ] },
   { label: 'LLM', items: [
+    { name: 'Tool calling', icon: 'tool', color: '#FBBF24' },
+    { name: 'Evals', icon: 'check', color: '#4ADE80' },
+    { name: 'RAG', icon: 'rag', color: '#A78BFA' },
+    { name: 'LangGraph', icon: 'langchain', color: '#1FBF8F' },
     { name: 'LangChain', icon: 'langchain', color: '#1FBF8F' },
+    { name: 'FAISS', icon: 'search', color: '#60A5FA' },
     { name: 'OpenAI API', icon: 'openai', color: '#F1F1EF' },
     { name: 'Claude API', icon: 'claude', color: '#D97757' },
     { name: 'MCP', icon: 'mcp', color: '#F1F1EF' },
-    { name: 'RAG', icon: 'rag', color: '#A78BFA' },
-    { name: 'FAISS', icon: 'search', color: '#60A5FA' },
-    { name: 'Tool calling', icon: 'tool', color: '#FBBF24' },
-    { name: 'Evals', icon: 'check', color: '#4ADE80' },
   ] },
   { label: 'Engineering', items: [
     { name: 'FastAPI', icon: 'fastapi', color: '#05A898' },
@@ -282,6 +283,7 @@ export const openSource = {
     { org: 'apache', name: 'Apache Maven', stars: '' },
     { org: 'mercari', name: 'Mercari', stars: '' },
     { org: 'phasespace-labs', name: 'palinode', stars: '' },
+    { org: 'Juneo-Lab', name: 'decision-forge', stars: '' },
   ],
   highlights: [
     { repo: 'unslothai/unsloth', org: 'unslothai', stars: '77k', number: 6135, what: 'A time.sleep inside an async route froze the whole event loop for up to 30 seconds. Replaced with a non-blocking wait.' },
