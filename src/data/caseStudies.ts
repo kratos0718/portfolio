@@ -161,12 +161,12 @@ export const caseStudies: CaseStudy[] = [
     keywords: ['multi-agent', 'AI agents', 'tool calling', 'RAG', 'guardrails', 'prompt injection', 'LLM evaluation', 'FastAPI'],
     published: '2026-09-28',
     repo: 'https://github.com/kratos0718/agentdesk',
-    extraLinks: [],
+    extraLinks: [{ label: 'Try to break it', url: 'https://kratos0718.github.io/agentdesk/' }],
     tech: ['Python', 'FastAPI', 'Pydantic', 'RAG', 'SQL', 'OpenAI-compatible APIs'],
     highlights: [
       { num: '4', label: 'cooperating agents' },
-      { num: '16/16', label: 'eval cases passed' },
-      { num: '34', label: 'tests, five with a hostile planner' },
+      { num: '16/16', label: 'eval cases passed by the rule-based planner' },
+      { num: '50', label: 'tests, five with a hostile planner' },
     ],
     sections: [
       {

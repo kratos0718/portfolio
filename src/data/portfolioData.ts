@@ -194,7 +194,10 @@ export const projects = [
     description: 'A planner agent routes each request to knowledge, data and action agents that use schema-validated tool calls. RAG over policy docs with citations, prompt-injection and PII guardrails, human approval for large refunds, and an eval harness that scores every change.',
     stat: { num: '4', label: 'cooperating agents' },
     tech: ['Python', 'FastAPI', 'Tool calling', 'RAG', 'SQL', 'Evals'],
-    links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/agentdesk' }],
+    links: [
+      { label: 'Try to break it', url: 'https://kratos0718.github.io/agentdesk/' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/agentdesk' },
+    ],
   },
   {
     title: 'DocGuard-VLM',
