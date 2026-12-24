@@ -21,10 +21,10 @@ export const articles: Article[] = [
   {
     slug: 'async-mcp-tools-freeze-servers',
     title: 'One async tool can freeze your whole MCP server',
-    tagline: 'I checked 134 popular Python projects with async MCP tools. In at least 26, one slow call makes every other request wait',
+    tagline: 'I checked 134 popular Python projects with async MCP tools. In at least 24, one slow call makes every other request wait',
     metaTitle: 'One async tool can freeze your whole MCP server: a study of 134 Python projects',
     metaDescription:
-      'A blocking call inside an async def tool stops every other request to an MCP server. At least 26 of 134 popular Python projects have one. How to find it and fix it in FastMCP and the official SDK.',
+      'A blocking call inside an async def tool stops every other request to an MCP server. At least 24 of 134 popular Python projects have one. How to find it and fix it in FastMCP and the official SDK.',
     keywords: ['MCP', 'Model Context Protocol', 'FastMCP', 'MCP server', 'Python', 'asyncio', 'event loop', 'blocking call', 'AI agents', 'codehound'],
     published: '2026-12-23',
     readingMinutes: 5,
@@ -63,9 +63,9 @@ export const articles: Article[] = [
           {
             type: 'list',
             items: [
-              'In 26 of the 134 projects (19%), at least one async tool blocks the server in normal use. The exact code location of each is in the repository.',
-              '1,358 of the async tools (25%) never await anything. They get nothing from being async, and they lose the worker thread. They\'re in 57 projects, but five large projects have 77% of them, and more than half of the 134 projects have none.',
-              'The causes are ordinary: requests, subprocess.run, time.sleep, and the synchronous clients for Redis, SQL Server and AWS. Some of the 26 are official servers from large companies.',
+              'In 24 of the 134 projects (18%), at least one async tool blocks the server in normal use. The exact code location of each is in the repository.',
+              '1,059 of the async tools (19%) never await anything and aren\'t moved to a thread either. They get nothing from being async, and they lose the worker thread. They\'re in 55 projects, but five large projects have 78% of them, and more than half of the 134 projects have none.',
+              'The causes are ordinary: requests, subprocess.run, time.sleep, and the synchronous clients for Redis, SQL Server and AWS. Some of the 24 are official servers from large companies.',
             ],
           },
           { type: 'p', text: 'The scan used the rules from codehound, the static analyzer I wrote, and followed calls from each tool into its helper functions. That matters, because the blocking call is usually not in the tool itself. In one project, 22 tools all go through the same helper, and the helper uses requests.' },
@@ -74,8 +74,8 @@ export const articles: Article[] = [
       {
         heading: 'What the scanner got wrong',
         blocks: [
-          { type: 'p', text: 'The scanner also flagged 26 projects, but not the same 26. Checked against the source, 15 were real problems in normal use. Five block only on the first call and then use a cache. Five were too rare or too short to matter, such as a 10 ms wait when a file is locked. One couldn\'t be confirmed. Those last 11 aren\'t in the count.' },
-          { type: 'p', text: 'It also missed a lot. As a second check, I took one random tool from each of the 57 projects with async tools that never await. 21 of them did slow outside work, and the scanner had caught only 5 of those 21. It doesn\'t know every library, and it can\'t trace every call. This check added 11 projects. So 19% is a minimum.' },
+          { type: 'p', text: 'The scanner flagged 26 projects. Checked against the source, 14 were real problems in normal use. Five block only on the first call and then use a cache. Five were too rare or too short to matter, such as a 10 ms wait when a file is locked. One already runs every tool in a thread, and one couldn\'t be confirmed. Those last 12 aren\'t in the count.' },
+          { type: 'p', text: 'It also missed a lot. As a second check, I took one random tool from each of the 57 projects with async tools that never await. 19 of them did slow outside work on the event loop, and the scanner had caught only 4 of those 19. It doesn\'t know every library, and it can\'t trace every call. This check added 10 projects. So 18% is a minimum.' },
         ],
       },
       {
@@ -86,6 +86,7 @@ export const articles: Article[] = [
             items: [
               'If the tool never awaits, write def instead of async def. You need FastMCP 3 or later, or SDK 2 or later.',
               'If you use the low-level Server class with @server.call_tool(), keep async def. The SDK awaits that handler, so a plain def fails. Move the slow work to a thread.',
+              'If you have many async tools like this, wrap them all in one place. Two projects, garmin_mcp and aseprite-mcp, register every tool through a small wrapper that runs it in a thread.',
               'If a tool awaits something and also has to call blocking code, move the blocking part to a thread with await asyncio.to_thread(...).',
               'If there is an async client, such as httpx.AsyncClient or redis.asyncio, use it and await it.',
               'On an older version, a def tool blocks too, so use one of the last two options or upgrade.',
@@ -99,8 +100,9 @@ export const articles: Article[] = [
       {
         heading: 'Limits',
         blocks: [
-          { type: 'p', text: 'The findings come from the source code; I didn\'t run the 26 projects. 202 files couldn\'t be parsed and were skipped. In my timing test the client and server share one process, so real network time comes on top. One very large project has 1,166 of the async tools; without it, 21% never await instead of 25%. Many async tools that never await only do quick work in memory, and those are harmless. And if your server runs on your own machine for one user, the damage is smaller: parallel tool calls, pings and cancellations wait, but nobody else does.' },
+          { type: 'p', text: 'The findings come from the source code; I didn\'t run the 24 projects. 202 files couldn\'t be parsed and were skipped. In my timing test the client and server share one process, so real network time comes on top. One very large project has 1,166 of the async tools; without it, 14% never await instead of 19%. Many async tools that never await only do quick work in memory, and those are harmless. And if your server runs on your own machine for one user, the damage is smaller: parallel tool calls, pings and cancellations wait, but nobody else does.' },
           { type: 'p', text: 'The repository has the scanner, the timing test, the exact commit of every project, and the code location of every finding, including the ones that aren\'t in the count.' },
+          { type: 'p', text: 'Correction, 24 December 2026: the first version of this article said 26 projects and 25% of tools. Two of those projects had already fixed the problem with a wrapper around every tool, and the first check missed it.' },
         ],
       },
     ],
