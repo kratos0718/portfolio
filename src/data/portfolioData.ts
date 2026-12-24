@@ -195,7 +195,7 @@ export const projects = [
     stat: { num: '4', label: 'cooperating agents' },
     tech: ['Python', 'FastAPI', 'Tool calling', 'RAG', 'SQL', 'Evals'],
     links: [
-      { label: 'Try to break it', url: 'https://kratos0718.github.io/agentdesk/' },
+      { label: 'Live demo', url: 'https://kratos0718.github.io/agentdesk/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/agentdesk' },
     ],
   },
