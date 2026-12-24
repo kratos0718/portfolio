@@ -2,7 +2,7 @@ export const personalInfo = {
   name: 'Abhinav Tarigoppula',
   headline: 'I build LLM agents, measure whether they work, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 53 pull requests merged across 32 open-source orgs, including JAX, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 55 pull requests merged across 33 open-source orgs, including JAX, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
@@ -20,10 +20,10 @@ export const socials = {
   scholar: 'https://scholar.google.com/citations?user=2LcRmRcAAAAJ',
 };
 
-// Checked 2026-12-23 with `gh search prs --author kratos0718 --merged`, own repos excluded.
+// Checked 2026-12-25 with `gh search prs --author kratos0718 --merged`, own repos excluded.
 export const stats = [
-  { num: '53', label: 'PRs merged upstream' },
-  { num: '32', label: 'open-source orgs' },
+  { num: '55', label: 'PRs merged upstream' },
+  { num: '33', label: 'open-source orgs' },
   { num: '400k+', label: 'combined GitHub stars' },
   { num: '4', label: 'AI internships' },
 ];
@@ -286,6 +286,7 @@ export const openSource = {
     { org: 'mercari', name: 'Mercari', stars: '' },
     { org: 'phasespace-labs', name: 'palinode', stars: '' },
     { org: 'Juneo-Lab', name: 'decision-forge', stars: '' },
+    { org: 'RichardHan', name: 'mssql_mcp_server', stars: '' },
   ],
   highlights: [
     { repo: 'unslothai/unsloth', org: 'unslothai', stars: '77k', number: 6135, what: 'A time.sleep inside an async route froze the whole event loop for up to 30 seconds. Replaced with a non-blocking wait.' },
@@ -300,6 +301,8 @@ export const openSource = {
     { repo: 'pymodbus-dev/pymodbus', org: 'pymodbus-dev', stars: '2.8k', number: 3036, what: 'Every device-identification object shared one class-level dict, so devices overwrote each other.' },
   ],
   all: [
+    { repo: 'RichardHan/mssql_mcp_server', number: 51, title: 'Keep the server responsive while a query runs' },
+    { repo: 'apache/maven-shared-jar', number: 166, title: 'Close the JarFile when JarAnalyzer\'s constructor fails' },
     { repo: 'Juneo-Lab/decision-forge', number: 88, title: 'Reject non-array events and targets files with a one-line error' },
     { repo: 'galaxyproject/galaxy', number: 24940, title: 'Name each GCard select checkbox after its card' },
     { repo: 'GoogleCloudPlatform/professional-services-data-validator', number: 1896, title: 'Detect NOT NULL columns in Spanner schema validation' },
@@ -458,7 +461,7 @@ export const achievements = [
   },
   {
     icon: 'git',
-    title: '53 PRs merged in 32 organisations',
+    title: '55 PRs merged in 33 organisations',
     org: 'Open source',
     year: '2026',
     description: 'Reviewed and merged by maintainers at HuggingFace, pydantic, Black, redis-py, Celery, unsloth, Apache and more, with code shipping on PyPI.',
