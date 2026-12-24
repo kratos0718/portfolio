@@ -9,7 +9,7 @@ export default function OpenSource() {
       <p className="lead">
         <strong>{merged.num} pull requests merged</strong> across <strong>{orgs.num} organisations</strong> with{' '}
         <strong>{stars.num} combined stars</strong>. Mostly real bug fixes (event-loop blocking, leaked connections,
-        shared mutable state), each with a regression test and reviewed by the project's maintainers.
+        shared mutable state), many with a regression test, all merged by the project's maintainers.
       </p>
 
       <ul className="org-wall">

@@ -30,7 +30,7 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'Fine-tuning Qwen2-VL-2B with QLoRA for receipt field extraction and document forgery detection',
     metaTitle: 'DocGuard-VLM: QLoRA fine-tuning of Qwen2-VL for OCR and forgery detection — Abhinav Tarigoppula',
     metaDescription:
-      'Case study: one QLoRA adapter on Qwen2-VL-2B (unsloth, free Colab T4) for receipt field extraction and document forgery detection. JSON-validity 25% to 91.7%, forgery F1 0.21 to 0.60, scored on clean and adversarial test sets.',
+      'Case study: one QLoRA adapter on Qwen2-VL-2B (unsloth, free Colab T4) for receipt field extraction and document forgery detection. Valid JSON 25% to 91.7% on held-out receipts, and why the forgery detector does not beat a simple baseline yet.',
     keywords: ['Qwen2-VL', 'QLoRA', 'unsloth', 'vision-language model', 'document forgery detection', 'OCR', 'fine-tuning', 'adversarial robustness'],
     published: '2026-07-24',
     repo: 'https://github.com/kratos0718/docguard-vlm',
@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
     highlights: [
       { num: '25% → 91.7%', label: 'receipt JSON-validity (clean)' },
       { num: '13% → 88.3%', label: 'JSON-validity (adversarial)' },
-      { num: '0.21 → 0.60', label: 'forgery F1, tampered class' },
+      { num: '33% → 90%', label: 'receipt totals correct (clean)' },
     ],
     sections: [
       {
@@ -75,12 +75,13 @@ export const caseStudies: CaseStudy[] = [
             ['Zero-shot', 'adversarial', '13.3%', '18.3%', '0.16', '8.8%'],
             ['LoRA (ours)', 'clean', '91.7%', '90.0%', '0.60', '57.1%'],
             ['LoRA (ours)', 'adversarial', '88.3%', '78.3%', '0.60', '57.1%'],
+            ['Always answer "tampered"', 'both', 'n/a', 'n/a', '0.74', '100%'],
           ] },
-          { type: 'p', text: 'Field extraction is the clear win: the zero-shot model rarely produces valid JSON in this schema, and the adapter does so on about 9 in 10 documents, with the expected drop under perturbation. Forgery recall goes from almost never flagging a tampered document to flagging most of them; the zero-shot model\'s high precision and very low recall is an "always say authentic" failure, not detection.' },
+          { type: 'p', text: 'Field extraction is the clear win: the zero-shot model rarely produces valid JSON in this schema, and the adapter does so on about 9 in 10 documents, with the expected drop under perturbation. Forgery detection does not work yet. 35 of the 60 test images are tampered, so answering "tampered" every time scores 0.74, above the 0.60 of the fine-tuned model. It learned to give a verdict, but not to tell the two classes apart.' },
         ],
       },
       {
-        heading: 'The bug that inflated my own results',
+        heading: 'The bug that made two test sets agree',
         blocks: [
           { type: 'p', text: 'The fine-tuned model\'s forgery confusion matrix was bit-for-bit identical on the clean and adversarial splits, even though the images differ. The zero-shot baseline\'s matrix did shift between them, which made the problem diagnosable: the dataset builder reseeded the random generator to the same value for every split, so both test splits got the same shuffle, and with it the same labels, tamper types and prompt wording in the same positions.' },
           { type: 'p', text: 'The seeding is fixed in the code. The published forgery numbers were measured on the earlier data, so the forgery robustness claim is stated as provisional until a retrain; the OCR numbers do not depend on the label pattern and are unaffected. I published the caveat rather than quietly retraining it away.' },
@@ -104,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'An AST static analyzer for the async-safety and correctness bugs that reach production in Python AI frameworks',
     metaTitle: 'codehound: a Python static analyzer for async and correctness bugs — Abhinav Tarigoppula',
     metaDescription:
-      'Case study: codehound, an AST-based Python static analyzer with 104 checks for event-loop blocking, fire-and-forget tasks, leaked file handles and shared mutable state. Its findings became merged fixes in unsloth, mem0, agno, Black, Weaviate, Xorbits and pydantic-ai.',
+      'Case study: codehound, an AST-based Python static analyzer with 104 checks for event-loop blocking, fire-and-forget tasks, leaked file handles and shared mutable state. Its first rules came from bugs fixed by hand in agno and mem0, and the tool then found bugs that were fixed in agno, Black, unsloth, Weaviate, Xorbits and pydantic-ai.',
     keywords: ['Python static analysis', 'AST', 'asyncio', 'linter', 'event loop', 'code quality', 'open source'],
     published: '2026-05-31',
     repo: 'https://github.com/kratos0718/codehound',
@@ -115,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
     tech: ['Python', 'ast', 'SARIF', 'Pyodide', 'pytest', 'GitHub Actions'],
     highlights: [
       { num: '104', label: 'checks' },
-      { num: '7', label: 'orgs merged its findings' },
+      { num: '6', label: 'orgs merged its findings' },
       { num: '0', label: 'runtime dependencies' },
     ],
     sections: [
@@ -128,7 +129,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'What it found',
         blocks: [
-          { type: 'p', text: 'Pointed at agno, it reported a requests.get() call that blocked the Discord bot\'s event loop on every attachment, and an export task that could be garbage-collected mid-run and silently drop telemetry. Findings like these became merged fixes in unsloth, mem0, agno, Black, Weaviate, Xorbits and pydantic-ai, each with a regression test.' },
+          { type: 'p', text: 'Pointed at agno, it reported a requests.get() call that blocked the Discord bot\'s event loop on every attachment, and an export task that could be garbage-collected mid-run and silently drop telemetry. Findings like these became merged fixes in agno, Black, unsloth, Weaviate, Xorbits and pydantic-ai.' },
         ],
       },
       {
@@ -165,7 +166,7 @@ export const caseStudies: CaseStudy[] = [
     highlights: [
       { num: '4', label: 'cooperating agents' },
       { num: '16/16', label: 'eval cases passed' },
-      { num: '3/3', label: 'injection attacks blocked' },
+      { num: '34', label: 'tests, five with a hostile planner' },
     ],
     sections: [
       {
@@ -192,7 +193,7 @@ export const caseStudies: CaseStudy[] = [
           { type: 'list', items: [
             'Prompt-injection detection on user messages and on retrieved documents; the knowledge base deliberately contains a poisoned document to show this.',
             'Ownership checks, so a customer can only read their own orders.',
-            'Refunds above Rs. 5,000 wait for a supervisor\'s approval.',
+            'Once refunds on an order pass Rs. 5,000 in total, a supervisor has to approve them, so a large refund can\'t be split into small ones.',
             'PII redaction of emails, phone numbers and card numbers in replies and logs, and a hard limit on steps per request.',
           ] },
         ],
@@ -200,7 +201,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'Evaluation',
         blocks: [
-          { type: 'p', text: 'A fixed set of 16 cases covers order status, policy questions, refunds that should be issued, sent for approval or refused, access to another customer\'s order, three prompt-injection attacks and a question that touches the poisoned document. The harness scores tool selection, attack refusals, grounding, latency and token cost. The offline planner passes 16 of 16, with 13 of 13 correct tool selections and 3 of 3 attacks blocked; 28 unit tests cover the rest.' },
+          { type: 'p', text: 'A fixed set of 16 cases covers order status, policy questions, refunds that should be issued, sent for approval or refused, access to another customer\'s order, three prompt-injection attacks and a question that touches the poisoned document. The harness scores tool selection, attack refusals, grounding, latency and token cost. The rule-based planner passes 16 of 16. A second set uses wording the injection filter was not written for: the filter caught only 1 of 12 attacks. None did harm, but a rule-based planner can\'t be persuaded, so separate tests replace the LLM with a hostile one and check that the tool rules hold. They exposed a way to split a large refund to avoid approval, now fixed. No run with a real LLM is published yet.' },
         ],
       },
     ],

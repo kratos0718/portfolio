@@ -1,12 +1,29 @@
 {
+  "redirects": [
+    {
+      "source": "/resume/:file*",
+      "destination": "/ABHINAV_RESUME.pdf",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/ABHINAV_RESUME.pdf",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     },
     {
       "source": "/resume/(.*)",
-      "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ]
 }

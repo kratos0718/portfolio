@@ -79,7 +79,6 @@ export const skillGroups = [
     { name: 'RAG', icon: 'rag', color: '#A78BFA' },
     { name: 'LangGraph', icon: 'langchain', color: '#1FBF8F' },
     { name: 'LangChain', icon: 'langchain', color: '#1FBF8F' },
-    { name: 'FAISS', icon: 'search', color: '#60A5FA' },
     { name: 'OpenAI API', icon: 'openai', color: '#F1F1EF' },
     { name: 'Claude API', icon: 'claude', color: '#D97757' },
     { name: 'MCP', icon: 'mcp', color: '#F1F1EF' },
@@ -200,7 +199,7 @@ export const projects = [
   {
     title: 'DocGuard-VLM',
     subtitle: 'Fine-tuned vision-language model',
-    description: 'Qwen2-VL-2B fine-tuned with QLoRA for receipt field extraction and forgery detection. Scored on 120 held-out examples against the zero-shot model, field-extraction validity went from 25% to 92% and forgery F1 from 0.21 to 0.60.',
+    description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model. Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
     stat: { num: '25→92%', label: 'extraction validity' },
     tech: ['PyTorch', 'PEFT / QLoRA', 'unsloth', 'Qwen2-VL'],
     links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
@@ -208,8 +207,8 @@ export const projects = [
   {
     title: 'CodeHound',
     subtitle: 'Python static analyzer',
-    description: 'AST checks for async-safety and correctness bugs: blocking calls in async code, fire-and-forget tasks, leaked file handles, mutable defaults. Its findings became merged fixes in unsloth, mem0, agno, Black, Weaviate, Xorbits and pydantic-ai. Zero dependencies, CI-ready, with a citable DOI.',
-    stat: { num: '7', label: 'orgs merged its fixes' },
+    description: 'AST checks for async-safety and correctness bugs: blocking calls in async code, fire-and-forget tasks, leaked file handles, mutable defaults. Its first rules came from bugs fixed by hand in agno and mem0, and the tool then found bugs that were fixed in agno, Black, unsloth, Weaviate, Xorbits and pydantic-ai. Zero dependencies, CI-ready, with a citable DOI.',
+    stat: { num: '6', label: 'orgs merged its fixes' },
     tech: ['Python', 'ast', 'pytest', 'GitHub Actions'],
     links: [
       { label: 'GitHub', url: 'https://github.com/kratos0718/codehound' },
@@ -218,11 +217,11 @@ export const projects = [
   },
   {
     title: 'PathForge',
-    subtitle: 'AI placement-preparation platform',
-    description: 'Generates role-specific study material and mock interviews with RAG over FAISS. A skill-gap scoring layer filters retrieval by the learner\'s level before prompting, so answers are personal instead of generic, and a roadmap engine builds a study plan from the gaps.',
-    stat: { num: '−30%', label: 'tokens per query' },
-    tech: ['LangChain', 'OpenAI API', 'FAISS', 'FastAPI', 'React'],
-    links: [{ label: 'Live site', url: 'https://www.pathforge.online/' }],
+    subtitle: 'Placement-preparation web app',
+    description: 'A role quiz, a week-by-week roadmap, a DSA tracker and a readiness score in one place. The live site is an open demo on sample data. The repo also has a small evaluation that compares search methods for its study resources.',
+    stat: { num: '16', label: 'week roadmaps by role' },
+    tech: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI'],
+    links: [{ label: 'Live demo', url: 'https://www.pathforge.online/' }],
   },
   {
     title: 'MarkMe',
