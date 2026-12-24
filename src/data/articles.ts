@@ -94,7 +94,8 @@ export const articles: Article[] = [
           },
           { type: 'code', text: '# current versions: runs in a worker thread\n@mcp.tool()\ndef get_page(url: str) -> str:\n    return requests.get(url, timeout=10).text\n\n# any version\n@mcp.tool()\nasync def get_page(url: str) -> str:\n    async with httpx.AsyncClient() as client:\n        return (await client.get(url)).text' },
           { type: 'p', text: 'Be careful with one thing. Plain def tools can run at the same time in different threads, so objects they share have to be safe to use that way. A sqlite3 connection opened in another thread will raise an error, for example.' },
-          { type: 'p', text: 'To check your own server, clone the repository linked below, run pip install -r requirements.txt, then python study.py path/to/server. It lists the async tools that reach a blocking call and the ones that never await.' },
+          { type: 'p', text: 'To check your own server, run this in its folder. You need uv installed. It only reads the code, and lists the async tools that reach a blocking call and the ones that never await.' },
+          { type: 'code', text: 'uvx --from git+https://github.com/kratos0718/mcp-async-study mcp-freeze-check' },
         ],
       },
       {
