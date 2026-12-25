@@ -96,7 +96,7 @@ for (const study of caseStudies) {
         datePublished: study.published,
         dateModified: '2026-11-12',
         keywords: study.keywords.join(', '),
-        image: `${SITE}/og-image.png?v=55`,
+        image: `${SITE}/og-image.png?v=56`,
         author,
         about: {
           '@type': 'SoftwareSourceCode',
@@ -125,7 +125,7 @@ for (const article of articles) {
         datePublished: article.published,
         dateModified: article.published,
         keywords: article.keywords.join(', '),
-        image: `${SITE}/og-image.png?v=55`,
+        image: `${SITE}/og-image.png?v=56`,
         author,
         publisher: author,
         mainEntityOfPage: `${SITE}/writing/${article.slug}/`,

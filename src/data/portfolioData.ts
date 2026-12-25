@@ -2,7 +2,7 @@ export const personalInfo = {
   name: 'Abhinav Tarigoppula',
   headline: 'I build LLM agents, measure whether they work, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 55 pull requests merged across 33 open-source orgs, including JAX, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 56 pull requests merged across 34 open-source orgs, including JAX, Uber\'s causalml, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
@@ -22,8 +22,8 @@ export const socials = {
 
 // Checked 2026-12-25 with `gh search prs --author kratos0718 --merged`, own repos excluded.
 export const stats = [
-  { num: '55', label: 'PRs merged upstream' },
-  { num: '33', label: 'open-source orgs' },
+  { num: '56', label: 'PRs merged upstream' },
+  { num: '34', label: 'open-source orgs' },
   { num: '400k+', label: 'combined GitHub stars' },
   { num: '4', label: 'AI internships' },
 ];
@@ -274,6 +274,7 @@ export const openSource = {
     { org: 'pymodbus-dev', name: 'pymodbus', stars: '2.8k' },
     { org: 'galaxyproject', name: 'Galaxy', stars: '1.9k' },
     { org: 'amd', name: 'AMD GAIA', stars: '1.6k' },
+    { org: 'uber', name: 'Uber (causalml)', stars: '6k' },
     { org: 'svinota', name: 'pyroute2', stars: '1.1k' },
     { org: 'pytest-dev', name: 'pyfakefs', stars: '' },
     { org: 'microsoft', name: 'Microsoft (semantic-link-labs)', stars: '' },
@@ -291,6 +292,7 @@ export const openSource = {
   highlights: [
     { repo: 'unslothai/unsloth', org: 'unslothai', stars: '77k', number: 6135, what: 'A time.sleep inside an async route froze the whole event loop for up to 30 seconds. Replaced with a non-blocking wait.' },
     { repo: 'jax-ml/jax', org: 'jax-ml', stars: '36.6k', number: 42430, what: 'jax.random.choice dropped the non-sampled dimensions when asked for zero samples, so its output shape disagreed with NumPy\'s Generator.choice.' },
+    { repo: 'uber/causalml', org: 'uber', stars: '6k', number: 1155, what: 'Asking a causal forest for its outcomes once changed every later prediction, with no error shown.' },
     { repo: 'psf/black', org: 'psf', stars: '42k', number: 5432, what: 'Two grammar-file handles in the pgen converter were opened and never closed.' },
     { repo: 'pydantic/pydantic', org: 'pydantic', stars: '29k', number: 13858, what: 'A dead isinstance check validated the wrong object and silently discarded the result.' },
     { repo: 'redis/redis-py', org: 'redis', stars: '13.6k', number: 4345, what: 'An exception inside utils.pipeline() leaked a pooled connection on every failure.' },
@@ -301,6 +303,7 @@ export const openSource = {
     { repo: 'pymodbus-dev/pymodbus', org: 'pymodbus-dev', stars: '2.8k', number: 3036, what: 'Every device-identification object shared one class-level dict, so devices overwrote each other.' },
   ],
   all: [
+    { repo: 'uber/causalml', number: 1155, title: 'Restore the causal forest\'s state after predict(with_outcomes=True)' },
     { repo: 'RichardHan/mssql_mcp_server', number: 51, title: 'Keep the server responsive while a query runs' },
     { repo: 'apache/maven-shared-jar', number: 166, title: 'Close the JarFile when JarAnalyzer\'s constructor fails' },
     { repo: 'Juneo-Lab/decision-forge', number: 88, title: 'Reject non-array events and targets files with a one-line error' },
@@ -461,7 +464,7 @@ export const achievements = [
   },
   {
     icon: 'git',
-    title: '55 PRs merged in 33 organisations',
+    title: '56 PRs merged in 34 organisations',
     org: 'Open source',
     year: '2026',
     description: 'Reviewed and merged by maintainers at HuggingFace, pydantic, Black, redis-py, Celery, unsloth, Apache and more, with code shipping on PyPI.',
