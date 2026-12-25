@@ -229,9 +229,9 @@ export const projects = [
   {
     title: 'MarkMe',
     subtitle: 'Classroom attendance web app',
-    description: 'A check-in needs the class\'s 6-digit key and a location inside the teacher\'s radius. It also saves a webcam photo, but does not match faces.',
+    description: 'The browser matches a student\'s face to their registered photos. The server then checks the class\'s 6-digit key and that they are inside the set radius.',
     stat: { num: '2', label: 'server-side checks' },
-    tech: ['React', 'Node.js', 'MongoDB', 'Geofencing'],
+    tech: ['React', 'Node.js', 'face-api.js', 'MongoDB'],
     links: [
       { label: 'Live site', url: 'https://mark-me-ih3h.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/MarkMe' },
