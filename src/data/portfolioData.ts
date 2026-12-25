@@ -228,10 +228,10 @@ export const projects = [
   },
   {
     title: 'MarkMe',
-    subtitle: 'Proxy-proof attendance system',
-    description: 'Three checks before attendance counts: face recognition with liveness detection, GPS geofencing within 100 m, and a rotating 6-digit session key. Face detection runs on the device, so biometric data never leaves the phone.',
-    stat: { num: '3', label: 'verification layers' },
-    tech: ['Python', 'JavaScript', 'Face recognition', 'Geofencing'],
+    subtitle: 'Classroom attendance web app',
+    description: 'A check-in needs the class\'s 6-digit key and a location inside the teacher\'s radius. It also saves a webcam photo, but does not match faces.',
+    stat: { num: '2', label: 'server-side checks' },
+    tech: ['React', 'Node.js', 'MongoDB', 'Geofencing'],
     links: [
       { label: 'Live site', url: 'https://mark-me-ih3h.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/MarkMe' },
@@ -239,10 +239,10 @@ export const projects = [
   },
   {
     title: 'SoulSync',
-    subtitle: 'AI mental-health chatbot · Smart India Hackathon 2024',
-    description: 'Generic sentence embeddings could not separate neutral text from distress (34% accuracy). Fine-tuning a sentence-transformer on mental-health data with multi-label emotion scoring raised it to 81%, and context tracking cut irrelevant replies by about 60%.',
-    stat: { num: '34→81%', label: 'emotion accuracy' },
-    tech: ['Python', 'Transformers', 'NLP', 'FastAPI'],
+    subtitle: 'Student mental-health web app · Smart India Hackathon',
+    description: 'PHQ-9 and GAD-7 self-assessments with explained scores, a support chat built on the Gemini API, and an SOS button with a helpline.',
+    stat: { num: '2', label: 'standard self-assessments' },
+    tech: ['React', 'TypeScript', 'Supabase', 'Gemini API'],
     links: [
       { label: 'Live site', url: 'https://soulsyncfinal.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/SoulSync' },
@@ -474,7 +474,7 @@ export const achievements = [
     title: 'Smart India Hackathon',
     org: 'Government of India',
     year: '2024',
-    description: "Built SoulSync, an AI mental-health chatbot, for India's largest national hackathon.",
+    description: "Built SoulSync, a student mental-health web app, for India's largest national hackathon.",
   },
   {
     icon: 'code',
