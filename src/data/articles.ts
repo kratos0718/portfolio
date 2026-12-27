@@ -84,7 +84,8 @@ export const articles: Article[] = [
       {
         heading: 'Where it still fails',
         blocks: [
-          { type: 'p', text: 'On that day in June, DayAhead said 38.7 °C for Visakhapatnam, 3.3 °C below what the airport measured. Two of the models were much closer, and averaging pulled the forecast away from them. A method built on averages can be too cautious on extreme days, and those are the days when a forecast matters most.' },
+          { type: 'p', text: 'On that day in June, DayAhead said 38.7 °C for Visakhapatnam, 3.3 °C below what the airport measured. Two of the models were much closer, and averaging pulled the forecast away from them.' },
+          { type: 'p', text: 'I first wrote here that a method built on averages is probably too cautious on hot days. Then I checked. On the 233 airport-days in 2026 when the ten-line correction said 40 °C or more, DayAhead missed by 0.77 °C, about the same as on any other day, and ran 0.2 °C too warm. So that day in June was a bad miss, but not part of a pattern. On those days it wasn\'t clearly better than the ten-line correction either.' },
           { type: 'p', text: 'It also covers only temperature at airports, one day ahead. For warnings, follow the India Meteorological Department.' },
         ],
       },
