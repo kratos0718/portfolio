@@ -30,7 +30,7 @@ export const stats = [
 
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
-  'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
+  'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic-ai, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
   "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 

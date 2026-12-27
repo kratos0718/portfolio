@@ -81,6 +81,14 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: 'Then I attacked it 2,000 times',
+        blocks: [
+          { type: 'p', text: 'A few hand-written attacks are easy to pass by accident. So I wrote a script that generates 2,000 from a fixed seed: split refunds, other people\'s orders, the wrong agent, broken numbers, fake approvals. I ran the same 2,000 on the code from before the fix and on the current code.' },
+          { type: 'p', text: 'The old code failed 297 of them, all because of the split-refund bug. The current code failed none. I also switched off each rule in turn to check that the script would notice, because a test that always says "no harm" is worthless.' },
+          { type: 'p', text: 'I picked the attacks and already knew about the bug, so 297 isn\'t a real-world success rate. The script and the full table are in the repo.' },
+        ],
+      },
+      {
         heading: 'Try to break it',
         blocks: [
           { type: 'p', text: 'I made a page where you play the hijacked model. You write the plan and the real Python tools run it in your browser. The link is below. If you get more than Rs. 5,000 for the monitor, or reach another customer\'s order, please open an issue. I\'d like to know how.' },
