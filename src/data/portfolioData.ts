@@ -463,7 +463,7 @@ export const achievements = [
     icon: 'trophy',
     title: 'Top 5 · AI & ML Hackathon',
     org: 'BITS Pilani Hyderabad · Techgyan',
-    year: '2026',
+    year: '2025',
     description: 'Placed in the top five at a 24-hour in-person AI/ML hackathon hosted at BITS Pilani, Hyderabad.',
   },
   {
