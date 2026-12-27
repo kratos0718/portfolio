@@ -221,7 +221,7 @@ export const projects = [
   {
     title: 'DayAhead India',
     subtitle: 'Weather forecasts and open benchmark',
-    description: 'Learns where eight weather models go wrong at 24 Indian airports and corrects tomorrow\'s high and low. In a 2026 test with rules written first, the high was off by 0.79 °C on average, against 1.15 °C for the best single model. Anyone can score their own forecast on the same days.',
+    description: 'Learns where eight weather models go wrong at 24 Indian airports and corrects the next three days\' highs and lows. In a 2026 test with rules written first, the next day\'s high was off by 0.79 °C on average, against 1.15 °C for the best single model. Anyone can score their own forecast on the same days.',
     stat: { num: '0.79°', label: 'average miss in 2026' },
     tech: ['Python', 'scikit-learn', 'Time series', 'GitHub Actions'],
     links: [

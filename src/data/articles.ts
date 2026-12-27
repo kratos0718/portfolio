@@ -23,13 +23,13 @@ export const articles: Article[] = [
   {
     slug: 'correcting-weather-forecasts-india',
     title: 'I corrected eight weather models for India. Machine learning did the least of it',
-    tagline: 'Tomorrow\'s high and low at 24 airports, tested on all of 2026. Most of the improvement came from two steps that need no training',
+    tagline: 'Highs and lows at 24 airports, tested on all of 2026. Most of the improvement came from two steps that need no training',
     metaTitle: 'Correcting eight weather models for India: what machine learning added',
     metaDescription:
       'Averaging eight weather models and subtracting their recent error gave most of the improvement in next-day temperature forecasts for 24 Indian airports. How it was tested, what boosted trees added, and an open benchmark.',
     keywords: ['weather forecasting', 'India', 'forecast post-processing', 'bias correction', 'machine learning', 'gradient boosting', 'time series', 'backtesting', 'benchmark', 'open data', 'Python'],
     published: '2026-12-27',
-    readingMinutes: 4,
+    readingMinutes: 5,
     data: 'https://github.com/kratos0718/dayahead-india',
     demo: 'https://kratos0718.github.io/dayahead-india/',
     demoLabel: 'See tomorrow\'s forecast',
@@ -82,11 +82,27 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: 'Then I tried three days ahead',
+        blocks: [
+          { type: 'p', text: 'I published new rules, collected the two- and three-day forecasts, and ran the same model on them without changing anything. Average miss in 2026, on every day with a measurement:' },
+          {
+            type: 'table',
+            head: ['Forecast made', 'DayAhead, high', 'Best single model, high', 'DayAhead, low', 'Best single model, low'],
+            rows: [
+              ['1 day before', '0.78 °C', '1.15 °C', '0.77 °C', '1.14 °C'],
+              ['2 days before', '0.86 °C', '1.28 °C', '0.82 °C', '1.19 °C'],
+              ['3 days before', '0.93 °C', '1.36 °C', '0.87 °C', '1.23 °C'],
+            ],
+          },
+          { type: 'p', text: 'A corrected forecast from three days before is closer than the best raw one from the day before. The ten-line correction manages that too (1.02 and 0.92 °C). The machine learning adds a little more the further ahead it looks: 0.09 °C for the high at three days, against 0.06 at one.' },
+        ],
+      },
+      {
         heading: 'Where it still fails',
         blocks: [
           { type: 'p', text: 'On that day in June, DayAhead said 38.7 °C for Visakhapatnam, 3.3 °C below what the airport measured. Two of the models were much closer, and averaging pulled the forecast away from them.' },
           { type: 'p', text: 'I first wrote here that a method built on averages is probably too cautious on hot days. Then I checked. On the 233 airport-days in 2026 when the ten-line correction said 40 °C or more, DayAhead missed by 0.77 °C, about the same as on any other day, and ran 0.2 °C too warm. So that day in June was a bad miss, but not part of a pattern. On those days it wasn\'t clearly better than the ten-line correction either.' },
-          { type: 'p', text: 'It also covers only temperature at airports, one day ahead. For warnings, follow the India Meteorological Department.' },
+          { type: 'p', text: 'It also covers only temperature at airports, up to three days ahead. For warnings, follow the India Meteorological Department.' },
         ],
       },
       {
@@ -94,7 +110,7 @@ export const articles: Article[] = [
         blocks: [
           { type: 'p', text: 'The data, the rules and a scoring script are open: 16,652 highs and lows to forecast. The script refuses a file that skips days, because leaving out the hard ones would lower the error.' },
           { type: 'code', text: 'python score.py --days days.csv     # the airports and days to forecast\npython score.py my_forecast.csv     # your score, with a 95% interval' },
-          { type: 'p', text: 'Past data can hide mistakes, so it also makes a new forecast every evening and saves it publicly before the day starts. The first of those is for 28 December 2026.' },
+          { type: 'p', text: 'Past data can hide mistakes, so it also makes new forecasts every evening and saves them publicly before those days start. The first of those is for 28 December 2026.' },
         ],
       },
     ],
