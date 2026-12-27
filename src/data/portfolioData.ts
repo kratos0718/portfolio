@@ -24,7 +24,7 @@ export const socials = {
 export const stats = [
   { num: '56', label: 'PRs merged upstream' },
   { num: '34', label: 'open-source orgs' },
-  { num: '400k+', label: 'combined GitHub stars' },
+  { num: '400k+', label: 'stars on the projects I contributed to (not my own)' },
   { num: '3', label: 'AI internships' },
 ];
 

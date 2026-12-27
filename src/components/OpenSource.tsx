@@ -7,8 +7,8 @@ export default function OpenSource() {
     <section className="section reveal" id="open-source">
       <h2 className="section-title">Open Source</h2>
       <p className="lead">
-        <strong>{merged.num} pull requests merged</strong> across <strong>{orgs.num} organisations</strong> with{' '}
-        <strong>{stars.num} combined stars</strong>. Mostly real bug fixes (event-loop blocking, leaked connections,
+        <strong>{merged.num} pull requests merged</strong> across <strong>{orgs.num} organisations</strong> ; those projects have{' '}
+        <strong>{stars.num} GitHub stars</strong> between them, none of them mine. Mostly real bug fixes (event-loop blocking, leaked connections,
         shared mutable state), many with a regression test, all merged by the project's maintainers.
       </p>
 
