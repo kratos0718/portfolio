@@ -28,10 +28,11 @@ const { render, renderCaseStudy, renderOpenSource, renderArticle, openSourceCoun
 
 const indexPath = path.join(dist, 'index.html');
 const template = await readFile(indexPath, 'utf8');
+const today = new Date().toISOString().slice(0, 10);
 const marker = '<div id="root"></div>';
 if (!template.includes(marker)) throw new Error(`${marker} not found in dist/index.html`);
 
-await writeFile(indexPath, template.replace(marker, `<div id="root">${render()}</div>`));
+await writeFile(indexPath, template.replace(marker, `<div id="root">${render()}</div>`).replace(/"dateModified": "\d{4}-\d{2}-\d{2}"/, `"dateModified": "${today}"`));
 
 const escapeAttr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -155,7 +156,6 @@ pages.push(
   }),
 );
 
-const today = new Date().toISOString().slice(0, 10);
 const urls = [`${SITE}/`, ...pages];
 await writeFile(
   path.join(dist, 'sitemap.xml'),
