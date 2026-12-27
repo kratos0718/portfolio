@@ -412,7 +412,7 @@ export const research = [
     venue: 'Zenodo dataset · DOI 10.5281/zenodo.24372797',
     status: 'Published',
     authors: 'Sole author',
-    summary: 'All 51 merged pull requests across 37 repositories in 31 organisations, with dates, diff sizes and repository stars, collected from the GitHub API.',
+    summary: 'At the time of the snapshot, all 51 merged pull requests across 37 repositories in 31 organisations, with dates, diff sizes and repository stars, collected from the GitHub API.',
     tags: ['Dataset', 'Mining software repositories', 'GitHub'],
     url: 'https://doi.org/10.5281/zenodo.24372797',
   },

@@ -305,7 +305,7 @@ export const articles: Article[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Most of the Python that runs AI systems is glue: model servers, agent loops, connection pools, file and queue handling. It passes its tests because tests exercise the happy path. Over the last six months I have had 51 pull requests merged into 31 open-source projects, among them unsloth, JAX, pydantic, Black, redis-py, asyncpg, Celery and Galaxy. Almost none of those bugs were exotic. The same five patterns came up again and again.',
+            text: 'Most of the Python that runs AI systems is glue: model servers, agent loops, connection pools, file and queue handling. It passes its tests because tests exercise the happy path. In the six months before I wrote this, I had 51 pull requests merged into 31 open-source projects, among them unsloth, JAX, pydantic, Black, redis-py, asyncpg, Celery and Galaxy. Almost none of those bugs were exotic. The same five patterns came up again and again.',
           },
           {
             type: 'p',
