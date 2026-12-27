@@ -2,7 +2,7 @@ export const personalInfo = {
   name: 'Abhinav Tarigoppula',
   headline: 'I build LLM agents, measure whether they work, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Four AI internships including Tradesmetrix and PwC, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 56 pull requests merged across 34 open-source orgs, including JAX, Uber\'s causalml, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Three AI internships, including Tradesmetrix and AVAIntern, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 56 pull requests merged across 34 open-source orgs, including JAX, Uber\'s causalml, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
@@ -25,13 +25,13 @@ export const stats = [
   { num: '56', label: 'PRs merged upstream' },
   { num: '34', label: 'open-source orgs' },
   { num: '400k+', label: 'combined GitHub stars' },
-  { num: '4', label: 'AI internships' },
+  { num: '3', label: 'AI internships' },
 ];
 
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
   'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic-ai, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
-  "Alongside that I've shipped ML and LLM features in four internships (Tradesmetrix, PwC, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
+  "Alongside that I've shipped ML and LLM features in three internships (Tradesmetrix, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
 ];
 
 export const whatIDo = [
@@ -142,7 +142,7 @@ export const career = [
     tech: ['Ensemble learning', 'Explainable AI', 'scikit-learn', 'XGBoost'],
   },
   {
-    role: 'AI & Data Advisory Intern',
+    role: 'AI & Data Advisory',
     company: 'PwC',
     program: 'Launchpad Advisory Program',
     logo: '/logos/pwc.jpg',
