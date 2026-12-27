@@ -463,7 +463,7 @@ export const achievements = [
     icon: 'trophy',
     title: 'Top 5 · AI & ML Hackathon',
     org: 'BITS Pilani Hyderabad · Techgyan',
-    year: '2025',
+    year: '2026',
     description: 'Placed in the top five at a 24-hour in-person AI/ML hackathon hosted at BITS Pilani, Hyderabad.',
   },
   {
@@ -471,7 +471,7 @@ export const achievements = [
     title: 'Paper presented at IEEE ISED 2026',
     org: 'NIT Warangal',
     year: '2026',
-    description: 'Ensemble ML with SHAP explainability for student performance prediction, presented at the conference and accepted for the IEEE proceedings.',
+    description: 'Ensemble ML with SHAP explainability for student performance prediction, presented at the conference.',
   },
   {
     icon: 'git',
