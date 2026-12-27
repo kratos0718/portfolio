@@ -30,15 +30,15 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'Fine-tuning Qwen2-VL-2B with QLoRA for receipt field extraction and document forgery detection',
     metaTitle: 'DocGuard-VLM: QLoRA fine-tuning of Qwen2-VL for OCR and forgery detection — Abhinav Tarigoppula',
     metaDescription:
-      'Case study: one QLoRA adapter on Qwen2-VL-2B (unsloth, free Colab T4) for receipt field extraction and document forgery detection. Valid JSON 25% to 91.7% on held-out receipts, and why the forgery detector does not beat a simple baseline yet.',
+      'Case study: one QLoRA adapter on Qwen2-VL-2B (unsloth, free Colab T4) for receipt field extraction and document forgery detection. Valid JSON 25% to 91.7% on held-out receipts (the zero-shot 25% may be understated), and why the forgery detector does not beat a simple baseline yet.',
     keywords: ['Qwen2-VL', 'QLoRA', 'unsloth', 'vision-language model', 'document forgery detection', 'OCR', 'fine-tuning', 'adversarial robustness'],
     published: '2026-07-24',
     repo: 'https://github.com/kratos0718/docguard-vlm',
     extraLinks: [{ label: 'Post-mortem write-up', url: 'https://github.com/kratos0718/docguard-vlm/blob/main/WRITEUP.md' }],
     tech: ['Qwen2-VL-2B', 'QLoRA', 'unsloth', 'PyTorch', 'PEFT', 'Gradio', 'CORD-v2'],
     highlights: [
-      { num: '25% → 91.7%', label: 'receipt JSON-validity (clean)' },
-      { num: '13% → 88.3%', label: 'JSON-validity (adversarial)' },
+      { num: '25% → 91.7%', label: 'receipt JSON-validity (clean; zero-shot may be understated)' },
+      { num: '13% → 88.3%', label: 'JSON-validity (adversarial; zero-shot may be understated)' },
       { num: '33% → 90%', label: 'receipt totals correct (clean)' },
     ],
     sections: [
@@ -77,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
             ['LoRA (ours)', 'adversarial', '88.3%', '78.3%', '0.60', '57.1%'],
             ['Always answer "tampered"', 'both', 'n/a', 'n/a', '0.74', '100%'],
           ] },
-          { type: 'p', text: 'Field extraction is the clear win: the zero-shot model rarely produces valid JSON in this schema, and the adapter does so on about 9 in 10 documents, with the expected drop under perturbation. Forgery detection does not work yet. 35 of the 60 test images are tampered, so answering "tampered" every time scores 0.74, above the 0.60 of the fine-tuned model. It learned to give a verdict, but not to tell the two classes apart.' },
+          { type: 'p', text: 'Field extraction is the clear win: the zero-shot run produced valid JSON on only 25% of clean receipts, but it capped output at 160 tokens, so that figure may be too low; the adapter produces valid JSON on about 9 in 10 documents, with the expected drop under perturbation. Forgery detection does not work yet. 35 of the 60 test images are tampered, so answering "tampered" every time scores 0.74, above the 0.60 of the fine-tuned model. It learned to give a verdict, but not to tell the two classes apart.' },
         ],
       },
       {

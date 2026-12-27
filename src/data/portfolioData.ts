@@ -202,7 +202,7 @@ export const projects = [
   {
     title: 'DocGuard-VLM',
     subtitle: 'Fine-tuned vision-language model',
-    description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model. Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
+    description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model (its 25% may be understated: that run capped output at 160 tokens). Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
     stat: { num: '25→92%', label: 'extraction validity' },
     tech: ['PyTorch', 'PEFT / QLoRA', 'unsloth', 'Qwen2-VL'],
     links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
