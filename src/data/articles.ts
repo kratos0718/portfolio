@@ -84,7 +84,7 @@ export const articles: Article[] = [
       {
         heading: 'Then I tried three days ahead',
         blocks: [
-          { type: 'p', text: 'I published new rules, collected the two- and three-day forecasts, and ran the same model on them without changing anything. Average miss in 2026, on every day with a measurement:' },
+          { type: 'p', text: 'I published new rules, collected the two- and three-day forecasts, and ran the same model on them without changing anything. Average miss in 2026, with each model scored on the days it has:' },
           {
             type: 'table',
             head: ['Forecast made', 'DayAhead, high', 'Best single model, high', 'DayAhead, low', 'Best single model, low'],
