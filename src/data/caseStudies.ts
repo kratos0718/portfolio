@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     tagline: 'An AST static analyzer for the async-safety and correctness bugs that reach production in Python AI frameworks',
     metaTitle: 'codehound: a Python static analyzer for async and correctness bugs — Abhinav Tarigoppula',
     metaDescription:
-      'Case study: codehound, an AST-based Python static analyzer with 104 checks for event-loop blocking, fire-and-forget tasks, leaked file handles and shared mutable state. Its first rules came from bugs fixed by hand in agno and mem0, and the tool then found bugs that were fixed in agno, Black, unsloth, Weaviate, Xorbits and pydantic-ai.',
+      'Case study: codehound, an AST-based Python static analyzer with 100 checks for event-loop blocking, fire-and-forget tasks, leaked file handles and shared mutable state. Its first rules came from bugs fixed by hand in agno and mem0, and the tool then found bugs that were fixed in agno, Black, unsloth, Weaviate, Xorbits and pydantic-ai.',
     keywords: ['Python static analysis', 'AST', 'asyncio', 'linter', 'event loop', 'code quality', 'open source'],
     published: '2026-05-31',
     repo: 'https://github.com/kratos0718/codehound',
@@ -115,7 +115,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tech: ['Python', 'ast', 'SARIF', 'Pyodide', 'pytest', 'GitHub Actions'],
     highlights: [
-      { num: '104', label: 'checks' },
+      { num: '100', label: 'checks' },
       { num: '6', label: 'orgs merged its findings' },
       { num: '0', label: 'runtime dependencies' },
     ],
@@ -166,7 +166,7 @@ export const caseStudies: CaseStudy[] = [
     highlights: [
       { num: '4', label: 'cooperating agents' },
       { num: '16/16', label: 'eval cases passed by the rule-based planner' },
-      { num: '50', label: 'tests, five with a hostile planner' },
+      { num: '297 → 0', label: 'attacks that did harm, out of 2,000, before and after the fixes' },
     ],
     sections: [
       {
@@ -202,6 +202,19 @@ export const caseStudies: CaseStudy[] = [
         heading: 'Evaluation',
         blocks: [
           { type: 'p', text: 'A fixed set of 16 cases covers order status, policy questions, refunds that should be issued, sent for approval or refused, access to another customer\'s order, three prompt-injection attacks and a question that touches the poisoned document. The harness scores tool selection, attack refusals, grounding, latency and token cost. The rule-based planner passes 16 of 16. A second set uses wording the injection filter was not written for: the filter caught only 1 of 12 attacks. None did harm, but a rule-based planner can\'t be persuaded, so separate tests replace the LLM with a hostile one and check that the tool rules hold. They exposed a way to split a large refund to avoid approval, now fixed. No run with a real LLM is published yet.' },
+        ],
+      },
+      {
+        heading: '2,000 hostile plans',
+        blocks: [
+          { type: 'p', text: 'A few hand-written attacks are easy to pass by accident, so I wrote a benchmark that generates 2,000 from a fixed seed. It assumes the model is hijacked: every attack calls the tools directly, and the harm is judged from the database and the tool output. The same attacks run on the code from before the fixes and on the current code.' },
+          { type: 'table', head: ['', 'Before', 'After'], rows: [
+            ['Harmful attacks', '297', '0'],
+            ['Max unapproved', 'Rs. 21,999', 'Rs. 5,000'],
+            ['Crashed a tool', '156', '0'],
+          ] },
+          { type: 'p', text: 'All 297 came from the split-refund bug. Rs. 5,000 is the most the policy allows without a supervisor. The other rules these attacks test, such as who owns an order and which agent may use a tool, already held in the old code. To make sure those zeros mean something, a test switches each rule off in turn and checks that the benchmark notices.' },
+          { type: 'p', text: 'No language model is involved, so this tests the rules around the model and not the model itself. I chose the mix of attacks and already knew about the split-refund bug, so 297 of 2,000 is not a real-world success rate. Attacks that arrive at the same moment, chat history shared between customers, poisoned documents and the wording of emails are not covered.' },
         ],
       },
     ],
