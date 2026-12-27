@@ -219,6 +219,17 @@ export const projects = [
     ],
   },
   {
+    title: 'DayAhead India',
+    subtitle: 'Weather forecasts and open benchmark',
+    description: 'Learns where eight weather models go wrong at 24 Indian airports and corrects tomorrow\'s high and low. In a 2026 test with rules written first, the high was off by 0.79 °C on average, against 1.15 °C for the best single model. Anyone can score their own forecast on the same days.',
+    stat: { num: '0.79°', label: 'average miss in 2026' },
+    tech: ['Python', 'scikit-learn', 'Time series', 'GitHub Actions'],
+    links: [
+      { label: 'Live site', url: 'https://kratos0718.github.io/dayahead-india/' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/dayahead-india' },
+    ],
+  },
+  {
     title: 'PathForge',
     subtitle: 'Placement-preparation web app',
     description: 'A role quiz, a week-by-week roadmap, a DSA tracker and a readiness score in one place. The live site is an open demo on sample data. The repo also has a small evaluation that compares search methods for its study resources.',

@@ -421,7 +421,7 @@ details[open] .v2-chev { transform: rotate(180deg); }
 .v2-now span { flex: none; font-family: var(--v2-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #86EFAC; padding-top: 2px; }
 .v2-note { padding: 8px 28px; border-top: 1px solid var(--v2-line); font-family: var(--v2-mono); font-size: 11px; color: var(--v2-text-3); }
 .v2-logos { display: grid; grid-template-columns: auto 1fr; gap: 28px; padding: 18px 28px 24px; border-top: 1px solid var(--v2-line); }
-.v2-companies { list-style: none; display: flex; gap: 8px; }
+.v2-companies { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .v2-companies li { display: grid; place-items: center; height: 44px; padding: 6px 12px; background: #fff; border-radius: 10px; }
 .v2-companies img { max-height: 30px; max-width: 92px; object-fit: contain; }
 .v2-orgstrip { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -480,7 +480,7 @@ details[open] .v2-chev { transform: rotate(180deg); }
 
 @media (max-width: 720px) {
   .v2-note { padding: 8px 16px; }
-  .v2-logos { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
+  .v2-logos { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
   .v2-what { grid-template-columns: 1fr; }
   .v2-orgwall { grid-template-columns: repeat(2, 1fr); }
   .v2-allprs a { grid-template-columns: 1fr; gap: 2px; }

@@ -15,10 +15,89 @@ export interface Article {
   readingMinutes: number;
   data?: string; // repository with the article's data and code
   demo?: string; // page where the reader can try it
+  demoLabel?: string;
   sections: { heading: string; blocks: Block[] }[];
 }
 
 export const articles: Article[] = [
+  {
+    slug: 'correcting-weather-forecasts-india',
+    title: 'I corrected eight weather models for India. Machine learning did the least of it',
+    tagline: 'Tomorrow\'s high and low at 24 airports, tested on all of 2026. Most of the improvement came from two steps that need no training',
+    metaTitle: 'Correcting eight weather models for India: what machine learning added',
+    metaDescription:
+      'Averaging eight weather models and subtracting their recent error gave most of the improvement in next-day temperature forecasts for 24 Indian airports. How it was tested, what boosted trees added, and an open benchmark.',
+    keywords: ['weather forecasting', 'India', 'forecast post-processing', 'bias correction', 'machine learning', 'gradient boosting', 'time series', 'backtesting', 'benchmark', 'open data', 'Python'],
+    published: '2026-12-27',
+    readingMinutes: 4,
+    data: 'https://github.com/kratos0718/dayahead-india',
+    demo: 'https://kratos0718.github.io/dayahead-india/',
+    demoLabel: 'See tomorrow\'s forecast',
+    sections: [
+      {
+        heading: 'Weather models disagree about India',
+        blocks: [
+          { type: 'p', text: 'On 10 June 2026, the day-ahead forecasts for Visakhapatnam\'s high ran from 35.0 °C (Japan\'s model) to 41.5 °C (the American one). The airport measured 42.' },
+          { type: 'p', text: 'Some of these errors repeat. Over 2026 the American model was 4.8 °C too warm in Amritsar on average, and the French one 3.9 °C too cool in Mumbai. If a model is wrong the same way every day, you can correct it. So I built DayAhead India, which corrects eight of them for 24 airports.' },
+        ],
+      },
+      {
+        heading: 'What each step was worth',
+        blocks: [
+          { type: 'p', text: 'This is the average miss in 2026, on the days when all eight models had a forecast.' },
+          {
+            type: 'table',
+            head: ['Forecast', 'High', 'Low'],
+            rows: [
+              ['Best single model (ICON, Germany)', '1.14 °C', '1.13 °C'],
+              ['Average of all eight', '1.00 °C', '1.06 °C'],
+              ['That average, minus its error over the last 30 days', '0.83 °C', '0.82 °C'],
+              ['Machine learning on top', '0.77 °C', '0.77 °C'],
+            ],
+          },
+          { type: 'p', text: 'Averaging and subtracting the recent error made up about 86% of the improvement for the high and 88% for the low. Together they take about ten lines of code. Boosted trees and two kinds of linear model added the rest.' },
+          { type: 'p', text: 'That last part is small, but it held up. Over the full test it was worth 0.05 °C for the high, with a 95% interval of 0.04 to 0.07. If I had only compared my model with the raw weather models, I would have credited the machine learning with all of it.' },
+        ],
+      },
+      {
+        heading: 'How I kept the test honest',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'I wrote the rules and committed them before looking at any 2026 result.',
+              'I chose the model on the second half of 2025, then ran it once on 2026.',
+              'The model never sees the measurements from the evening before. That day isn\'t over yet when the forecast is made.',
+              'I named the comparison to beat in advance: the ten-line correction, because anyone could build it.',
+              'The interval comes from resampling whole weeks. Neighbouring days and airports have the same weather, so counting each one as separate evidence would make the result look more certain than it is.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What I found in the worst misses',
+        blocks: [
+          { type: 'p', text: 'I read the largest errors one by one. Kolkata\'s airport had "measured" 2 °C in July. That was a typing mistake in the airport report, and it counted as a 24 °C miss. I also found two weeks in April 2024 where the archive holds values near -57 °C from China\'s model, for every airport.' },
+          { type: 'p', text: 'I fixed both and ran the test again. The first result stays in the README next to the second one, because the rules said the test runs once.' },
+        ],
+      },
+      {
+        heading: 'Where it still fails',
+        blocks: [
+          { type: 'p', text: 'On that day in June, DayAhead said 38.7 °C for Visakhapatnam, 3.3 °C below what the airport measured. Two of the models were much closer, and averaging pulled the forecast away from them. A method built on averages can be too cautious on extreme days, and those are the days when a forecast matters most.' },
+          { type: 'p', text: 'It also covers only temperature at airports, one day ahead. For warnings, follow the India Meteorological Department.' },
+        ],
+      },
+      {
+        heading: 'Try to beat it',
+        blocks: [
+          { type: 'p', text: 'The data, the rules and a scoring script are open: 16,652 highs and lows to forecast. The script refuses a file that skips days, because leaving out the hard ones would lower the error.' },
+          { type: 'code', text: 'python score.py --days days.csv     # the airports and days to forecast\npython score.py my_forecast.csv     # your score, with a 95% interval' },
+          { type: 'p', text: 'Past data can hide mistakes, so it also makes a new forecast every evening and saves it publicly before the day starts. The first of those is for 28 December 2026.' },
+        ],
+      },
+    ],
+  },
   {
     slug: 'ai-agent-refund-limit',
     title: 'My AI agent passed 16 of 16 tests. Then it gave away Rs. 21,999',
@@ -31,6 +110,7 @@ export const articles: Article[] = [
     readingMinutes: 4,
     data: 'https://github.com/kratos0718/agentdesk',
     demo: 'https://kratos0718.github.io/agentdesk/',
+    demoLabel: 'Try to break it',
     sections: [
       {
         heading: 'The rule that looked fine',

@@ -21,6 +21,7 @@ const projectImages: Record<string, string> = {
   AgentDesk: '/projects/agentdesk.jpg',
   'DocGuard-VLM': '/projects/docguard.jpg',
   CodeHound: '/projects/codehound.jpg',
+  'DayAhead India': '/projects/dayahead.jpg',
   PathForge: '/projects/pathforge.jpg',
   MarkMe: '/projects/markme.jpg',
   SoulSync: '/projects/soulsync.jpg',
