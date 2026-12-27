@@ -56,7 +56,7 @@ export const articles: Article[] = [
             ],
           },
           { type: 'p', text: 'Averaging and subtracting the recent error made up about 86% of the improvement for the high and 88% for the low. Together they take about ten lines of code. Boosted trees and two kinds of linear model added the rest.' },
-          { type: 'p', text: 'That last part is small, but it held up. Over the full test it was worth 0.05 °C for the high, with a 95% interval of 0.04 to 0.07. If I had only compared my model with the raw weather models, I would have credited the machine learning with all of it.' },
+          { type: 'p', text: 'That last part is small, but it held up. In the first test, one day ahead, it was worth 0.05 °C for the high, with a 95% interval of 0.04 to 0.07. If I had only compared my model with the raw weather models, I would have credited the machine learning with all of it.' },
         ],
       },
       {
@@ -94,7 +94,7 @@ export const articles: Article[] = [
               ['3 days before', '0.93 °C', '1.36 °C', '0.87 °C', '1.23 °C'],
             ],
           },
-          { type: 'p', text: 'A corrected forecast from three days before is closer than the best raw one from the day before. The ten-line correction manages that too (1.02 and 0.92 °C). The machine learning adds a little more the further ahead it looks: 0.09 °C for the high at three days, against 0.06 at one.' },
+          { type: 'p', text: 'A corrected forecast from three days before is closer than the best raw one from the day before. The ten-line correction manages that too (1.02 and 0.92 °C). In that three-day run, the machine learning adds 0.06 °C for the high at one day, 0.07 at two and 0.09 at three.' },
         ],
       },
       {
@@ -245,7 +245,7 @@ export const articles: Article[] = [
             type: 'list',
             items: [
               'In 24 of the 134 projects (18%), at least one async tool blocks the server in normal use. The exact code location of each is in the repository.',
-              '1,059 of the async tools (19%) never await anything and aren\'t moved to a thread either. They get nothing from being async, and they lose the worker thread. They\'re in 55 projects, but five large projects have 78% of them, and more than half of the 134 projects have none.',
+              '1,059 of the 5,182 async tools outside garmin_mcp and aseprite-mcp (20%) never await anything and aren\'t moved to a thread either. They get nothing from being async, and they lose the worker thread. They\'re in 55 projects, but five large projects have 78% of them, and more than half of the 134 projects have none.',
               'The causes are ordinary: requests, subprocess.run, time.sleep, and the synchronous clients for Redis, SQL Server and AWS. Some of the 24 are official servers from large companies.',
             ],
           },
@@ -282,7 +282,7 @@ export const articles: Article[] = [
       {
         heading: 'Limits',
         blocks: [
-          { type: 'p', text: 'The findings come from the source code; I didn\'t run the 24 projects. 202 files couldn\'t be parsed and were skipped. In my timing test the client and server share one process, so real network time comes on top. One very large project has 1,166 of the async tools; without it, 14% never await instead of 19%. Many async tools that never await only do quick work in memory, and those are harmless. And if your server runs on your own machine for one user, the damage is smaller: parallel tool calls, pings and cancellations wait, but nobody else does.' },
+          { type: 'p', text: 'The findings come from the source code; I didn\'t run the 24 projects. 202 files couldn\'t be parsed and were skipped. In my timing test the client and server share one process, so real network time comes on top. One very large project has 1,166 of the async tools; without it, 15% never await (607 of 4,016) instead of 20%. Many async tools that never await only do quick work in memory, and those are harmless. And if your server runs on your own machine for one user, the damage is smaller: parallel tool calls, pings and cancellations wait, but nobody else does.' },
           { type: 'p', text: 'The repository has the scanner, the timing test, the exact commit of every project, and the code location of every finding, including the ones that aren\'t in the count.' },
           { type: 'p', text: 'Correction, 24 December 2026: the first version of this article said 26 projects and 25% of tools. Two of those projects had already fixed the problem with a wrapper around every tool, and the first check missed it.' },
         ],

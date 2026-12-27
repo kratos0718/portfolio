@@ -24,7 +24,7 @@ export const socials = {
 export const stats = [
   { num: '56', label: 'PRs merged upstream' },
   { num: '34', label: 'open-source orgs' },
-  { num: '400k+', label: 'stars on the projects I contributed to (not my own)' },
+  { num: '400k+', label: 'stars on those projects, none mine' },
   { num: '3', label: 'AI internships' },
 ];
 
@@ -44,7 +44,7 @@ export const whatIDo = [
   {
     title: 'Model training & fine-tuning',
     accent: '#FB7185',
-    proof: { num: '25→92%', label: 'extraction validity after QLoRA fine-tuning' },
+    proof: { num: '25→92%', label: 'extraction validity (zero-shot may be understated)' },
     points: ['PyTorch, Transformers, PEFT / QLoRA', 'Vision-language models (Qwen2-VL)', 'Held-out and adversarial evaluation', 'Every result measured against a zero-shot baseline'],
   },
   {
@@ -203,7 +203,7 @@ export const projects = [
     title: 'DocGuard-VLM',
     subtitle: 'Fine-tuned vision-language model',
     description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model (its 25% may be understated: that run capped output at 160 tokens). Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
-    stat: { num: '25→92%', label: 'extraction validity' },
+    stat: { num: '25→92%', label: 'extraction validity (zero-shot may be understated)' },
     tech: ['PyTorch', 'PEFT / QLoRA', 'unsloth', 'Qwen2-VL'],
     links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
   },
