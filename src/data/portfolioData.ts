@@ -290,7 +290,6 @@ export const projects = [
     stat: { num: '2', label: 'server-side checks' },
     tech: ['React', 'Node.js', 'face-api.js', 'MongoDB'],
     links: [
-      { label: 'Live site', url: 'https://mark-me-ih3h.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/MarkMe' },
     ],
   },
@@ -301,7 +300,6 @@ export const projects = [
     stat: { num: '2', label: 'standard self-assessments' },
     tech: ['React', 'TypeScript', 'Supabase', 'Gemini API'],
     links: [
-      { label: 'Live site', url: 'https://soulsyncfinal.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/kratos0718/SoulSync' },
     ],
   },
