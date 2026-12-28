@@ -37,8 +37,8 @@ export const caseStudies: CaseStudy[] = [
     extraLinks: [{ label: 'Post-mortem write-up', url: 'https://github.com/kratos0718/docguard-vlm/blob/main/WRITEUP.md' }],
     tech: ['Qwen2-VL-2B', 'QLoRA', 'unsloth', 'PyTorch', 'PEFT', 'Gradio', 'CORD-v2'],
     highlights: [
-      { num: '25% → 91.7%', label: 'receipt JSON-validity (clean; zero-shot may be understated)' },
-      { num: '13% → 88.3%', label: 'JSON-validity (adversarial; zero-shot may be understated)' },
+      { num: '25% → 91.7%', label: 'receipt JSON-validity (clean)' },
+      { num: '13% → 88.3%', label: 'JSON-validity (adversarial)' },
       { num: '33% → 90%', label: 'receipt totals correct (clean)' },
     ],
     sections: [

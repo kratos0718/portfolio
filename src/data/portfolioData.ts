@@ -2,12 +2,12 @@ export const personalInfo = {
   name: 'Abhinav Tarigoppula',
   headline: 'I build LLM agents, measure whether they work, and fix the open-source libraries they run on.',
   role: 'AI/ML Engineer · Open-Source Contributor · IEEE Author',
-  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. Three AI internships, including Tradesmetrix and AVAIntern, a multi-agent system with its own eval set, a fine-tuned vision-language model, and 56 pull requests merged across 34 open-source orgs, including JAX, Uber\'s causalml, unsloth, pydantic, Black, asyncpg and HuggingFace. Open to remote work (India, UTC+5:30).',
+  intro: 'Final-year B.Tech CSE (AI/ML) at GITAM. I have built LLM features at a trading-analytics startup, a bookings app a photography studio uses every day, and a small language model from scratch. 58 of my pull requests are merged across 36 open-source orgs, including Uber\'s CausalML, Google\'s JAX and Google Cloud\'s data validator. Open to AI engineering and forward deployed roles, remote or in India.',
   email: 'abhinaaavvv07187@gmail.com',
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
   resumeUrl: '/ABHINAV_RESUME.pdf',
-  now: 'Fixes under review in OpenCLIP, XGBoost, Pyro and sentence-transformers.',
+  now: 'Fixes under review in XGBoost, Pyro, Tianshou and sentence-transformers. DayAhead India publishes new forecasts every evening.',
   updated: 'December 2026',
 };
 
@@ -20,18 +20,18 @@ export const socials = {
   scholar: 'https://scholar.google.com/citations?user=2LcRmRcAAAAJ',
 };
 
-// Checked 2026-12-25 with `gh search prs --author kratos0718 --merged`, own repos excluded.
+// Checked 2026-12-28 with `gh search prs --author kratos0718 --merged`, own repos excluded.
 export const stats = [
-  { num: '56', label: 'PRs merged upstream' },
-  { num: '34', label: 'open-source orgs' },
-  { num: '400k+', label: 'stars on those projects, none mine' },
+  { num: '58', label: 'PRs merged upstream' },
+  { num: '36', label: 'open-source orgs' },
+  { num: '400k+', label: 'stars on those projects' },
   { num: '3', label: 'AI internships' },
 ];
 
 export const about = [
   "Most AI demos work in a notebook and fall apart in production. I like the part in between: agents that call tools safely, retrieval that returns the right context, fine-tuned models that are measured honestly, and async code that doesn't freeze an event loop.",
   'That last one turned into CodeHound, a static analyzer I wrote. The bugs it found were fixed and merged in unsloth, agno, pydantic-ai, Black and Weaviate, and I have since had fixes merged in Celery, asyncpg, redis-py, scapy, pyfakefs, pymodbus and Apache Maven. Most came with a regression test, and all of them went through the maintainers\' review.',
-  "Alongside that I've shipped ML and LLM features in three internships (Tradesmetrix, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon.",
+  "Alongside that I've shipped ML and LLM features in three internships (Tradesmetrix, AVAIntern, OneStop AI), work as an undergraduate research assistant at GITAM on ensemble learning and explainable AI, presented a paper at IEEE ISED 2026, and placed Top 5 at the BITS Pilani AI/ML hackathon. At Subham Digitals, my family's photography studio, I work with clients and build the tools the team uses every day.",
 ];
 
 export const whatIDo = [
@@ -44,7 +44,7 @@ export const whatIDo = [
   {
     title: 'Model training & fine-tuning',
     accent: '#FB7185',
-    proof: { num: '25→92%', label: 'extraction validity (zero-shot may be understated)' },
+    proof: { num: '25→92%', label: 'extraction validity after QLoRA' },
     points: ['PyTorch, Transformers, PEFT / QLoRA', 'Vision-language models (Qwen2-VL)', 'Held-out and adversarial evaluation', 'Every result measured against a zero-shot baseline'],
   },
   {
@@ -128,6 +128,22 @@ export const career = [
     tech: ['LLM APIs', 'Prompt engineering', 'Data pipelines', 'Backend'],
   },
   {
+    role: 'AI Production and Client Operations',
+    company: 'Subham Digitals',
+    program: 'Family-run wedding photography and film studio',
+    logo: '/logos/subham.png',
+    period: 'Jun 2026 – Present',
+    type: 'Visakhapatnam',
+    points: [
+      'Work directly with clients from first enquiry to final delivery: agree on the look and revise films from their feedback.',
+      'Built an AI-assisted editing workflow in Python that selects moments and cuts to the beat, used for 4K wedding films from shoots of 200+ clips.',
+      'Built Reel Studio, a React web app that sorts event photos with vision models and cuts reels in the browser.',
+      "Turned the team's daily needs into a bookings, payments and receipts app they use every day.",
+      'Run the studio website, local search and Instagram that bring in enquiries.',
+    ],
+    tech: ['Client work', 'Python', 'Next.js', 'Vision models'],
+  },
+  {
     role: 'Undergraduate Research Assistant',
     company: 'GITAM University',
     program: 'Machine Learning, Ensemble Learning, Explainable AI',
@@ -200,12 +216,45 @@ export const projects = [
     ],
   },
   {
-    title: 'DocGuard-VLM',
-    subtitle: 'Fine-tuned vision-language model',
-    description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model (its 25% may be understated: that run capped output at 160 tokens). Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
-    stat: { num: '25→92%', label: 'extraction validity (zero-shot may be understated)' },
-    tech: ['PyTorch', 'PEFT / QLoRA', 'unsloth', 'Qwen2-VL'],
-    links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
+    title: 'Refund Arbiter',
+    subtitle: 'Refund-abuse decisions priced in rupees',
+    description: 'Approves a refund claim, challenges it or sends it to a person, by working out what each mistake would cost. On 3,040 held-out synthetic claims its modelled cost was 62% lower than approving everything. A simple logistic model did almost as well, and the README says so. Built for the Razorpay AI Buildathon.',
+    stat: { num: '62%', label: 'lower modelled cost' },
+    tech: ['Python', 'scikit-learn', 'Calibration'],
+    links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/refund-arbiter' }],
+  },
+  {
+    title: 'DayAhead India',
+    subtitle: 'Weather forecasts and open benchmark',
+    description: 'Learns where eight weather models go wrong at 24 Indian airports and corrects the next three days\' highs and lows. In a 2026 test with rules written first, the next day\'s high was off by 0.79 °C on average, against 1.15 °C for the best single model. Anyone can score their own forecast on the same days.',
+    stat: { num: '0.79°', label: 'average miss in 2026' },
+    tech: ['Python', 'scikit-learn', 'Time series', 'GitHub Actions'],
+    links: [
+      { label: 'Live site', url: 'https://kratos0718.github.io/dayahead-india/' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/dayahead-india' },
+    ],
+  },
+  {
+    title: 'Whereabouts',
+    subtitle: 'Small language model built from scratch',
+    description: 'A 161K-parameter transformer in NumPy, with every gradient written out and checked against PyTorch. It reads a short story and answers where things ended up. Its 99% average hid weak spots, so it comes with a search that finds them; retraining took longer stories from 92.7% to 98.9%.',
+    stat: { num: '161K', label: 'parameters' },
+    tech: ['NumPy', 'Transformers', 'JavaScript'],
+    links: [
+      { label: 'Live demo', url: 'https://kratos0718.github.io/whereabouts/' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/whereabouts' },
+    ],
+  },
+  {
+    title: 'Whence',
+    subtitle: 'Python debugger that answers "why is this wrong?"',
+    description: 'Click a wrong value in a Python program and see the lines that caused it, with up to five to check first. It works on a file, on failing pytest tests and as an MCP server, and the web page runs the same engine in the browser. No AI inside.',
+    stat: { num: '215', label: 'tests' },
+    tech: ['Python', 'Program slicing', 'pytest'],
+    links: [
+      { label: 'Live demo', url: 'https://kratos0718.github.io/whence/' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/whence' },
+    ],
   },
   {
     title: 'CodeHound',
@@ -219,15 +268,12 @@ export const projects = [
     ],
   },
   {
-    title: 'DayAhead India',
-    subtitle: 'Weather forecasts and open benchmark',
-    description: 'Learns where eight weather models go wrong at 24 Indian airports and corrects the next three days\' highs and lows. In a 2026 test with rules written first, the next day\'s high was off by 0.79 °C on average, against 1.15 °C for the best single model. Anyone can score their own forecast on the same days.',
-    stat: { num: '0.79°', label: 'average miss in 2026' },
-    tech: ['Python', 'scikit-learn', 'Time series', 'GitHub Actions'],
-    links: [
-      { label: 'Live site', url: 'https://kratos0718.github.io/dayahead-india/' },
-      { label: 'GitHub', url: 'https://github.com/kratos0718/dayahead-india' },
-    ],
+    title: 'DocGuard-VLM',
+    subtitle: 'Fine-tuned vision-language model',
+    description: 'Qwen2-VL-2B fine-tuned with QLoRA to read receipts into JSON. On 60 held-out receipts, valid output went from 25% to 92% and correct totals from 33% to 90% against the zero-shot model (its 25% may be understated: that run capped output at 160 tokens). Its forgery detector does not beat a simple baseline yet, and the write-up says why.',
+    stat: { num: '25→92%', label: 'extraction validity after QLoRA' },
+    tech: ['PyTorch', 'PEFT / QLoRA', 'unsloth', 'Qwen2-VL'],
+    links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
   },
   {
     title: 'PathForge',
@@ -286,6 +332,7 @@ export const openSource = {
     { org: 'galaxyproject', name: 'Galaxy', stars: '1.9k' },
     { org: 'amd', name: 'AMD GAIA', stars: '1.6k' },
     { org: 'uber', name: 'Uber (causalml)', stars: '6k' },
+    { org: 'mlfoundations', name: 'OpenCLIP', stars: '14k' },
     { org: 'svinota', name: 'pyroute2', stars: '1.1k' },
     { org: 'pytest-dev', name: 'pyfakefs', stars: '' },
     { org: 'microsoft', name: 'Microsoft (semantic-link-labs)', stars: '' },
@@ -299,11 +346,13 @@ export const openSource = {
     { org: 'phasespace-labs', name: 'palinode', stars: '' },
     { org: 'Juneo-Lab', name: 'decision-forge', stars: '' },
     { org: 'RichardHan', name: 'mssql_mcp_server', stars: '' },
+    { org: 'gomarble-ai', name: 'facebook-ads-mcp-server', stars: '' },
   ],
   highlights: [
+    { repo: 'uber/causalml', org: 'uber', stars: '6k', number: 1155, what: 'After one call for outcomes, a causal forest returned outcomes instead of treatment effects in every later prediction, with no error shown.' },
+    { repo: 'GoogleCloudPlatform/professional-services-data-validator', org: 'GoogleCloudPlatform', stars: '540', number: 1896, what: 'Schema checks on Spanner tables reported every column as nullable. The fix reads the NOT NULL columns with a parameterised SQL query.' },
     { repo: 'unslothai/unsloth', org: 'unslothai', stars: '77k', number: 6135, what: 'A time.sleep inside an async route froze the whole event loop for up to 30 seconds. Replaced with a non-blocking wait.' },
     { repo: 'jax-ml/jax', org: 'jax-ml', stars: '36.6k', number: 42430, what: 'jax.random.choice dropped the non-sampled dimensions when asked for zero samples, so its output shape disagreed with NumPy\'s Generator.choice.' },
-    { repo: 'uber/causalml', org: 'uber', stars: '6k', number: 1155, what: 'Asking a causal forest for its outcomes once changed every later prediction, with no error shown.' },
     { repo: 'psf/black', org: 'psf', stars: '42k', number: 5432, what: 'Two grammar-file handles in the pgen converter were opened and never closed.' },
     { repo: 'pydantic/pydantic', org: 'pydantic', stars: '29k', number: 13858, what: 'A dead isinstance check validated the wrong object and silently discarded the result.' },
     { repo: 'redis/redis-py', org: 'redis', stars: '13.6k', number: 4345, what: 'An exception inside utils.pipeline() leaked a pooled connection on every failure.' },
@@ -314,6 +363,8 @@ export const openSource = {
     { repo: 'pymodbus-dev/pymodbus', org: 'pymodbus-dev', stars: '2.8k', number: 3036, what: 'Every device-identification object shared one class-level dict, so devices overwrote each other.' },
   ],
   all: [
+    { repo: 'gomarble-ai/facebook-ads-mcp-server', number: 37, title: 'Pin mcp below 2 so the server starts on a fresh install' },
+    { repo: 'mlfoundations/open_clip', number: 1325, title: 'Support --lock-image and --lock-text for CoCa and --lock-image for MaMMUT' },
     { repo: 'uber/causalml', number: 1155, title: 'Restore the causal forest\'s state after predict(with_outcomes=True)' },
     { repo: 'RichardHan/mssql_mcp_server', number: 51, title: 'Keep the server responsive while a query runs' },
     { repo: 'apache/maven-shared-jar', number: 166, title: 'Close the JarFile when JarAnalyzer\'s constructor fails' },
@@ -475,7 +526,7 @@ export const achievements = [
   },
   {
     icon: 'git',
-    title: '56 PRs merged in 34 organisations',
+    title: '58 PRs merged in 36 organisations',
     org: 'Open source',
     year: '2026',
     description: 'Reviewed and merged by maintainers at HuggingFace, pydantic, Black, redis-py, Celery, unsloth, Apache and more, with code shipping on PyPI.',

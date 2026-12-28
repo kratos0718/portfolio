@@ -19,6 +19,9 @@ import './v2.css';
 
 const projectImages: Record<string, string> = {
   AgentDesk: '/projects/agentdesk.jpg',
+  'Refund Arbiter': '/projects/refund-arbiter.jpg',
+  Whereabouts: '/projects/whereabouts.jpg',
+  Whence: '/projects/whence.jpg',
   'DocGuard-VLM': '/projects/docguard.jpg',
   CodeHound: '/projects/codehound.jpg',
   'DayAhead India': '/projects/dayahead.jpg',
@@ -179,7 +182,7 @@ export default function Home() {
               {time && <span>· {time} IST</span>}
             </p>
           </div>
-          <span className="v2-open"><i /> Open to remote roles</span>
+          <span className="v2-open"><i /> Open to AI roles</span>
         </header>
 
         <div className="v2-pad">
@@ -323,7 +326,7 @@ export default function Home() {
 
         <Section id="open-source" title="Open source" aside={<a className="v2-more" href="/open-source/">All {openSource.all.length} PRs <FiArrowUpRight size={14} /></a>}>
           <p className="v2-lead">
-            <strong>{stats[0].num} pull requests merged</strong> across <strong>{stats[1].num} organisations</strong>; those projects have <strong>{stats[2].num} GitHub stars</strong> between them, none of them mine. Mostly real bug fixes (event-loop blocking, leaked connections, shared mutable state), most with a regression test, all reviewed by the project's maintainers.
+            <strong>{stats[0].num} pull requests merged</strong> across <strong>{stats[1].num} organisations</strong>; those projects have <strong>{stats[2].num} GitHub stars</strong> between them. Mostly real bug fixes (event-loop blocking, leaked connections, shared mutable state), most with a regression test, all reviewed by the project's maintainers.
           </p>
           <div className="v2-marquee" aria-hidden="true">
             <ul>
@@ -464,7 +467,7 @@ export default function Home() {
 
         <section className="v2-cta v2-reveal" id="contact">
           <h2>Scrolled this far?</h2>
-          <p>I'm looking for remote AI engineer roles: internships now, full-time from 2027. I'm in India (UTC+5:30) and usually reply within a day.</p>
+          <p>I'm looking for AI engineering and forward deployed roles, remote or in India: internships now, full-time from 2027. I usually reply within a day.</p>
           <a className="v2-email" href={`mailto:${personalInfo.email}`}>{personalInfo.email} <FiArrowUpRight size={16} /></a>
           <div className="v2-links v2-center">
             <a className="v2-btn v2-btn-solid" href={`mailto:${personalInfo.email}`}><FiMail size={15} /> Say hello</a>

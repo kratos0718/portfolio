@@ -79,7 +79,7 @@ export default function Shell({ back, kicker, title, tagline, cover, children, r
           <Sep />
           <section className="v2-cta">
             <h2>Hiring for AI engineers?</h2>
-            <p>I'm {personalInfo.name}, open to remote AI engineer roles from India (UTC+5:30): internships now, full-time from 2027.</p>
+            <p>I'm {personalInfo.name}, open to AI engineering and forward deployed roles, remote or in India: internships now, full-time from 2027.</p>
             <div className="v2-links v2-center">
               <a className="v2-btn v2-btn-solid" href={`mailto:${personalInfo.email}`}><FiMail size={15} /> {personalInfo.email}</a>
               <a className="v2-btn" href={socials.linkedin}><FiLinkedin size={15} /> LinkedIn</a>
