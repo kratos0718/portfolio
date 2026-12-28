@@ -276,6 +276,28 @@ export const projects = [
     links: [{ label: 'GitHub', url: 'https://github.com/kratos0718/docguard-vlm' }],
   },
   {
+    title: 'HireDesk',
+    subtitle: 'Job portal and applicant tracking system',
+    description: 'Candidates search, apply and follow every application; recruiters move applicants through a hiring pipeline. TypeScript from the database models to the React pages. Sign-in tokens never touch localStorage, and a database index, not an if statement, stops duplicate applications. The live demo has one-click accounts for both roles.',
+    stat: { num: '63', label: 'server tests' },
+    tech: ['TypeScript', 'React', 'MongoDB', 'Node.js', 'Express'],
+    links: [
+      { label: 'Live demo', url: 'https://hiredesk-weld.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/hiredesk-mern' },
+    ],
+  },
+  {
+    title: 'ShootBoard',
+    subtitle: 'Bookings and deliveries for a photo studio',
+    description: 'Based on how my family\'s studio works. It refuses to book the same photographer twice for one time slot, moves each shoot through a fixed pipeline the server enforces, and shows late deliveries on the dashboard. The API tests run against a real MongoDB.',
+    stat: { num: '61', label: 'tests' },
+    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Zod'],
+    links: [
+      { label: 'Live demo', url: 'https://shootboard-seven.vercel.app' },
+      { label: 'GitHub', url: 'https://github.com/kratos0718/shootboard' },
+    ],
+  },
+  {
     title: 'PathForge',
     subtitle: 'Placement-preparation web app',
     description: 'A role quiz, a week-by-week roadmap, a DSA tracker and a readiness score in one place. The live site is an open demo on sample data. The repo also has a small evaluation that compares search methods for its study resources.',
