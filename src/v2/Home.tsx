@@ -19,6 +19,7 @@ import './v2.css';
 
 const projectImages: Record<string, string> = {
   AgentDesk: '/projects/agentdesk.jpg',
+  'Agent Rules Study': '/projects/agent-rules.jpg',
   'Refund Arbiter': '/projects/refund-arbiter.jpg',
   Whereabouts: '/projects/whereabouts.jpg',
   Whence: '/projects/whence.jpg',

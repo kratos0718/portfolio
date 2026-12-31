@@ -216,6 +216,17 @@ export const projects = [
     ],
   },
   {
+    title: 'Agent Rules Study',
+    subtitle: 'Do AI agents follow the rules they are given?',
+    description: 'Rule checks over public tau2-bench conversations: did the agent look the customer up before opening the account, and get a yes before changing an order? In 272 voice calls, 9 of the 21 that skipped the look-up still passed. The benchmark\'s own identity checker marked 15 of 19 calls with no valid look-up as "succeeded", which I reported to its authors.',
+    stat: { num: '15 of 19', label: 'missed by the benchmark\'s checker' },
+    tech: ['Python', 'Agent evals', 'AI safety'],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/kratos0718/agent-rules-study' },
+      { label: 'Report', url: 'https://github.com/sierra-research/tau2-bench/issues/978' },
+    ],
+  },
+  {
     title: 'Refund Arbiter',
     subtitle: 'Refund-abuse decisions priced in rupees',
     description: 'Approves a refund claim, challenges it or sends it to a person, by working out what each mistake would cost. On 3,040 held-out synthetic claims its modelled cost was 62% lower than approving everything. A simple logistic model did almost as well, and the README says so. Built for the Razorpay AI Buildathon.',
