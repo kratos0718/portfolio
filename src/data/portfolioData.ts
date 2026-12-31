@@ -7,7 +7,7 @@ export const personalInfo = {
   location: 'Visakhapatnam, India',
   photo: '/images/abhinav.jpg',
   resumeUrl: '/ABHINAV_RESUME.pdf',
-  now: 'Fixes under review in XGBoost, Pyro, Tianshou and sentence-transformers. DayAhead India publishes new forecasts every evening.',
+  now: 'Fixes under review in JAX, XGBoost, Pyro and tau2-bench. DayAhead India publishes new forecasts every evening.',
   updated: 'December 2026',
 };
 
@@ -218,12 +218,12 @@ export const projects = [
   {
     title: 'Agent Rules Study',
     subtitle: 'Do AI agents follow the rules they are given?',
-    description: 'Rule checks over public tau2-bench conversations: did the agent look the customer up before opening the account, and get a yes before changing an order? In 272 voice calls, 9 of the 21 that skipped the look-up still passed. The benchmark\'s own identity checker marked 15 of 19 calls with no valid look-up as "succeeded", which I reported to its authors.',
-    stat: { num: '15 of 19', label: 'missed by the benchmark\'s checker' },
+    description: 'Rule checks over public tau2-bench conversations: did the agent look the customer up before opening the account, and get a yes before changing an order? On 17 tasks where the customer has no email or full name to give, 9 of the 21 voice calls that skipped the look-up still passed. Across 1,596 calls, the benchmark\'s own identity checker marked only 5 of the 39 with no valid look-up as failed, so I reported it and proposed a fix.',
+    stat: { num: '34 of 39', label: 'missed by the benchmark\'s checker' },
     tech: ['Python', 'Agent evals', 'AI safety'],
     links: [
       { label: 'GitHub', url: 'https://github.com/kratos0718/agent-rules-study' },
-      { label: 'Report', url: 'https://github.com/sierra-research/tau2-bench/issues/978' },
+      { label: 'Fix', url: 'https://github.com/sierra-research/tau2-bench/pull/979' },
     ],
   },
   {
