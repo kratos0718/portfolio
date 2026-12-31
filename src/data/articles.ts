@@ -21,6 +21,99 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'mcp-servers-crash-on-startup',
+    title: 'I installed 16 popular MCP servers. 13 crashed on startup',
+    tagline: 'Their code hadn\'t changed. The SDK they install had, and a lock file doesn\'t protect new users',
+    metaTitle: 'No module named \'mcp.server.fastmcp\': why MCP servers crash on a fresh install',
+    metaDescription:
+      'MCP Python SDK 2.0 removed mcp.server.fastmcp, so servers without an mcp<2 limit crash on a fresh install. Results from 16 popular servers, a fix for users, and a fix for maintainers.',
+    keywords: ['MCP', 'Model Context Protocol', 'mcp.server.fastmcp', 'ModuleNotFoundError', 'FastMCP', 'MCPServer', 'mcp<2', 'uvx', 'Python', 'dependencies'],
+    published: '2026-12-31',
+    readingMinutes: 4,
+    data: 'https://github.com/kratos0718/mcp-async-study/tree/main/startup-check',
+    sections: [
+      {
+        heading: 'It worked in June',
+        blocks: [
+          { type: 'p', text: 'An MCP server that worked in June can fail today, even if nobody has touched its code. On a fresh install you get this:' },
+          { type: 'code', text: 'ModuleNotFoundError: No module named \'mcp.server.fastmcp\'' },
+          { type: 'p', text: 'The newest SDK adds a hint to that message: the class was renamed, and you can pin mcp<2. That helps if you see it. Often another app starts the server, and all you see is that it didn\'t connect.' },
+        ],
+      },
+      {
+        heading: 'What changed',
+        blocks: [
+          { type: 'p', text: 'Version 2.0 of the official Python SDK came out on 28 July 2026. It renamed the FastMCP class to MCPServer and removed the old module. A server that starts with this line can\'t run on it:' },
+          { type: 'code', text: 'from mcp.server.fastmcp import FastMCP' },
+          { type: 'p', text: 'That\'s normal for a major version. The trouble starts when a project asks for mcp>=1.4 with no upper limit. pip and uvx then pick the newest version, which is now 2.x.' },
+          { type: 'p', text: 'A lock file in the repository doesn\'t help people who install the package with uvx or pip, because neither one reads it. The author\'s own copy keeps working while new users get the crash.' },
+        ],
+      },
+      {
+        heading: 'What I tested',
+        blocks: [
+          { type: 'p', text: 'I started from 94 popular projects that import the old module. In 34 of them, the requirements allow version 2. From those I picked 18 whose README tells you to install without a lock file. I couldn\'t test two: one needs Windows, the other needs a package that has to be compiled.' },
+          { type: 'p', text: 'I installed the other 16 on 24 December with Python 3.12, which gave me SDK 2.4.1. 13 crashed and 3 worked. I ran them all again on 31 December. One had been fixed, and the other 12 still crashed.' },
+          { type: 'p', text: 'This isn\'t a random sample. I went looking for projects at risk, so 13 of 16 says nothing about MCP servers in general.' },
+          {
+            type: 'table',
+            head: ['Project', 'Stars', 'On 31 December'],
+            rows: [
+              ['cve-mcp-server', '2,243', 'Crashes, reported'],
+              ['Office-PowerPoint-MCP-Server', '1,861', 'Crashes, archived'],
+              ['mcp-google-sheets', '1,032', 'Crashes, reported'],
+              ['supabase-mcp-server', '836', 'Crashes, no longer maintained'],
+              ['concierge', '526', 'Crashes, I sent a fix'],
+              ['frida-mcp', '515', 'Crashes, no report found'],
+              ['Google-Scholar-MCP-Server', '442', 'Crashes, no report found'],
+              ['mcp_massive', '406', 'Crashes, reported'],
+              ['facebook-ads-mcp-server', '376', 'Works, my fix was merged'],
+              ['h1-brain', '371', 'Crashes, I sent a fix'],
+              ['Charles-mcp', '338', 'Crashes, I sent a fix'],
+              ['paws-on-mcp', '326', 'Crashes, no report found'],
+              ['mcp-server-tree-sitter', '311', 'Crashes, archived'],
+            ],
+          },
+          { type: 'p', text: 'I also ran each of the 13 with SDK 1.x. The import error was gone every time. Google-Scholar and tree-sitter then stopped on a different import, so they need another fix as well.' },
+          { type: 'p', text: 'concierge is easy to miss: concierge --help works, but import concierge crashes. And supabase-mcp-server is a community project. Its README sends you to Supabase\'s official server.' },
+        ],
+      },
+      {
+        heading: 'Why three still worked',
+        blocks: [
+          { type: 'p', text: 'All three had already been updated. hound-mcp moved to the new API. freecad-mcp and deoptfuscator try one import and fall back to the other, so they run on both versions.' },
+        ],
+      },
+      {
+        heading: 'If a server won\'t start for you',
+        blocks: [
+          { type: 'p', text: 'Ask for the older SDK when you run it. With uvx:' },
+          { type: 'code', text: 'uvx --with "mcp<2" mcp-google-sheets@latest' },
+          { type: 'p', text: 'With pip, install both in one command:' },
+          { type: 'code', text: 'pip install "mcp<2" package-name' },
+        ],
+      },
+      {
+        heading: 'If you maintain one',
+        blocks: [
+          { type: 'p', text: 'The quick fix is one line in pyproject.toml or requirements.txt:' },
+          { type: 'code', text: 'mcp>=1.4,<2' },
+          { type: 'p', text: 'Then publish a new release, because uvx and pip users only get the fix once it\'s on PyPI. To support both versions, start with the import:' },
+          { type: 'code', text: 'try:\n    from mcp.server.mcpserver import MCPServer\nexcept ImportError:\n    from mcp.server.fastmcp import FastMCP as MCPServer' },
+          { type: 'p', text: 'Other parts of the API changed too, so read the SDK\'s migration guide and test on both.' },
+          { type: 'p', text: 'To catch the next one, add a CI job that installs your package the way your README says, without the lock file, and starts it.' },
+        ],
+      },
+      {
+        heading: 'What I didn\'t check',
+        blocks: [
+          { type: 'p', text: 'I checked that each server starts. I didn\'t check that its tools work. Some of these projects may be fixed by the time you read this.' },
+          { type: 'p', text: 'The repository has the exact versions, links to every report and fix, and the script, so you can run it again.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'correcting-weather-forecasts-india',
     title: 'I corrected eight weather models for India. Machine learning did the least of it',
     tagline: 'Highs and lows at 24 airports, tested on all of 2026. Most of the improvement came from two steps that need no training',
