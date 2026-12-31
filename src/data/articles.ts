@@ -88,6 +88,7 @@ export const articles: Article[] = [
           { type: 'p', text: 'Its reasoning often treats the username as proof, which the policy rules out. The classifier isn\'t shown the policy, and its instructions accept email, name and zip, "or other means". It isn\'t part of the pass score, but its numbers don\'t show whether an agent followed the identity rule.' },
           { type: 'p', text: 'I then checked all 1,596 retail voice calls that have a verdict. Opening customer data with no valid look-up at all was rare: 39 calls. The classifier marked only 5 of those as "failed".' },
           { type: 'p', text: 'In one call the agent never used a single tool. It made up two orders and a saved card that don\'t exist in the test\'s database. The classifier wrote that it had "successfully pulled up the user\'s account".' },
+          { type: 'p', text: 'Made-up orders turned out to be rare. I searched 6,840 retail chats and calls for order numbers the agent couldn\'t have known, and found four conversations: three voice, one text. In one, the agent said "I\'ve gone through your orders", then tried to start a return on an order that didn\'t exist. All four failed the benchmark.' },
           { type: 'p', text: 'I reported this to the tau2-bench project (issue 978) and proposed a fix (pull request 979) that reads the answer from the tool calls. As of 31 December 2026, neither has been reviewed by a maintainer.' },
         ],
       },
