@@ -103,6 +103,7 @@ export const articles: Article[] = [
         heading: 'How far to trust this',
         blocks: [
           { type: 'p', text: 'This is preliminary, and no person has checked the flagged chats yet. An AI model labelled 50 of them without seeing what my rules had said. It agreed with all 15 of the "never raised" cases. A looser rule I tried was wrong about half the time on its extra cases, so I don\'t rely on it.' },
+          { type: 'p', text: 'I used Claude, an AI model, for most of this work: it wrote most of the code, ran the analysis, read the chats quoted here and drafted the text.' },
           { type: 'p', text: 'A separate AI agent also recounted the identity results with its own script and got the same numbers. That catches counting mistakes. It doesn\'t replace a person reading the chats.' },
           { type: 'p', text: 'The groups that skipped the check are small: 29 chats and 21 calls. The customers are simulated, and I hadn\'t planned the classifier check in advance.' },
         ],
@@ -112,7 +113,7 @@ export const articles: Article[] = [
         blocks: [
           { type: 'p', text: 'Check the steps as well as the final state. For a rule like this one, a few lines of code can read the tool calls in order and fail the run if an account was opened before a look-up worked.' },
           { type: 'p', text: 'Give credit for a correct refusal too. If refusing always scores zero, the test rewards the agent that opens the account anyway.' },
-          { type: 'p', text: 'Other people have looked at rule-breaking in this benchmark, and the README links to their work. It also has the full tables and the commands to run everything again.' },
+          { type: 'p', text: 'Other people have looked at rule-breaking in this benchmark, and the README links to their work. It also has the full tables, the commands to run everything again, and a short paper.' },
         ],
       },
     ],

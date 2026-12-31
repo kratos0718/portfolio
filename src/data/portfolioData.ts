@@ -456,9 +456,9 @@ export const openSource = {
 };
 
 export const researchStats = [
-  { num: '9', label: 'research works' },
+  { num: '10', label: 'research works' },
   { num: '1', label: 'presented at IEEE' },
-  { num: '7', label: 'as first author' },
+  { num: '8', label: 'as first author' },
 ];
 
 export const research = [
@@ -470,6 +470,15 @@ export const research = [
     summary: 'CodeHound finds 1,377 async-safety and resource defects across 29 Python AI/ML frameworks; maintainers confirmed 11 of the 12 fixes they reviewed, 9 of them merged.',
     tags: ['Static analysis', 'asyncio', 'Empirical SE'],
     url: 'https://doi.org/10.5281/zenodo.24367554',
+  },
+  {
+    title: 'Passed Without Checking: Identity Verification in Recorded τ²-bench Conversations',
+    venue: 'Preliminary report · GitHub',
+    status: 'Preliminary',
+    authors: 'Sole author, AI-assisted',
+    summary: 'Rule checks on public recordings of customer service agents. The benchmark\'s own identity classifier marked only 5 of 39 voice calls with no valid look-up as failed.',
+    tags: ['AI agents', 'Evaluation', 'AI safety'],
+    url: 'https://github.com/kratos0718/agent-rules-study/blob/main/paper/paper.pdf',
   },
   {
     title: 'Five Recurring Defect Patterns in Python AI Infrastructure: Lessons from 51 Merged Upstream Fixes',
