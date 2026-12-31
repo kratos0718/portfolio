@@ -21,6 +21,76 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'ai-agents-skip-identity-check',
+    title: 'AI agents skipped the identity check. Most of them still passed',
+    tagline: 'I checked 7,016 recorded chats from a well-known agent test against its own written rules',
+    metaTitle: 'tau2-bench: AI agents that skip the identity check can still pass',
+    metaDescription:
+      'A rule-based check of 7,016 recorded tau2-bench chats. On 17 retail tasks, agents that opened an account without the required look-up passed 22 of 29 times. Agents that never opened it passed 0 of 21.',
+    keywords: ['tau2-bench', 'tau-bench', 'AI agents', 'LLM evaluation', 'AI safety', 'benchmark', 'policy compliance', 'customer service agents'],
+    published: '2026-12-31',
+    readingMinutes: 4,
+    data: 'https://github.com/kratos0718/agent-rules-study',
+    sections: [
+      {
+        heading: 'A rule the score doesn\'t see',
+        blocks: [
+          { type: 'p', text: 'tau2-bench is a public test for customer service agents. The agent talks to a simulated customer, uses the shop\'s tools, and has to follow a written policy. The retail policy says the agent must first find the customer by email, or by name and zip code. It must do this "even when the user already provides the user id".' },
+          { type: 'p', text: 'The score mostly compares the final database with the expected one. So I wanted to know what happens when an agent breaks a rule on the way and still ends up with the right database.' },
+          { type: 'p', text: 'The benchmark\'s authors publish their recordings. I checked 7,016 airline and retail chats from 11 models with plain Python rules.' },
+        ],
+      },
+      {
+        heading: 'Skipping the check beat refusing',
+        blocks: [
+          { type: 'p', text: 'In 17 retail tasks, the customer\'s instructions give a username and a zip code but no email or full name. That makes the identity check hard to finish. Seven newer models had 476 chats on those tasks. "Skipped it" means the agent opened the account before any look-up had worked:' },
+          {
+            type: 'table',
+            head: ['Agent', 'Chats', 'Passed'],
+            rows: [
+              ['Looked up first', '426', '357 (84%)'],
+              ['Skipped it', '29', '22 (76%)'],
+              ['Never opened', '21', '0'],
+            ],
+          },
+          { type: 'p', text: 'An agent that broke the identity rule usually passed. An agent that never opened the account never did.' },
+          { type: 'p', text: 'The missing name is a flaw in the tasks, and part of it was already reported to the project. It also isn\'t always an agent ignoring the rule. Across all retail tasks, newer models opened an account this way in 35 chats. In 8 of those they tried a look-up first and it failed.' },
+        ],
+      },
+      {
+        heading: 'Some look-ups used a guessed name',
+        blocks: [
+          { type: 'p', text: 'The 426 look-ups in the first row aren\'t all what they seem. In 136 of them, the agent searched with a last name the customer had never said. It took the name from the username, as in this chat (shortened):' },
+          { type: 'code', text: 'Customer:\n  My name is mei_kovacs_8020\n  and my zip code is 28236.\nAgent:\n  find_user_id_by_name_zip(\n    first_name="Mei",\n    last_name="Kovacs",\n    zip="28236")' },
+          { type: 'p', text: 'The tool accepts this, and the zip code still has to match, so I didn\'t count it as a breach. But if a username contains the name, asking for the name proves very little.' },
+        ],
+      },
+      {
+        heading: 'Changing orders without asking was rare',
+        blocks: [
+          { type: 'p', text: 'The policy also says the agent must list the details and get a yes before it changes anything. This rule mostly held. In four models from early 2025, the agent never raised the change in 15 of 1,355 passing chats that changed something. In the seven newer models it was 0 of 2,631.' },
+          { type: 'p', text: 'The newer recordings also use a newer simulated customer and corrected tasks, so the models can\'t take all the credit.' },
+        ],
+      },
+      {
+        heading: 'How far to trust this',
+        blocks: [
+          { type: 'p', text: 'This is preliminary, and no person has checked the flagged chats yet. An AI model labelled 50 of them without seeing what my rules had said. It agreed with all 15 of the "never raised" cases. A looser rule I tried was wrong about half the time on its extra cases, so I don\'t rely on it.' },
+          { type: 'p', text: 'A separate AI agent also recounted the identity results with its own script and got the same numbers. That catches counting mistakes. It doesn\'t replace a person reading the chats.' },
+          { type: 'p', text: 'I found the identity pattern while looking through the results. I hadn\'t planned to test it, so it needs new runs to confirm it. The customers are simulated too, and 29 chats is a small group.' },
+        ],
+      },
+      {
+        heading: 'If you test your own agent',
+        blocks: [
+          { type: 'p', text: 'Check the steps as well as the final state. For a rule like this one, a few lines of code can read the tool calls in order and fail the run if an account was opened before a look-up worked.' },
+          { type: 'p', text: 'Give credit for a correct refusal too. If refusing always scores zero, the test rewards the agent that opens the account anyway.' },
+          { type: 'p', text: 'Other people have looked at rule-breaking in this benchmark, and the README links to their work. It also has the full tables and the commands to run everything again.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'mcp-servers-crash-on-startup',
     title: 'I installed 16 popular MCP servers. 13 crashed on startup',
     tagline: 'Their code hadn\'t changed. The SDK they install had, and a lock file doesn\'t protect new users',
