@@ -29,7 +29,7 @@ export const articles: Article[] = [
       'A rule-based check of 7,016 recorded tau2-bench chats. On 17 retail tasks, agents that opened an account without the required look-up passed 22 of 29 times. Agents that never opened it passed 0 of 21.',
     keywords: ['tau2-bench', 'tau-bench', 'AI agents', 'LLM evaluation', 'AI safety', 'benchmark', 'policy compliance', 'customer service agents'],
     published: '2026-12-31',
-    readingMinutes: 4,
+    readingMinutes: 5,
     data: 'https://github.com/kratos0718/agent-rules-study',
     sections: [
       {
@@ -66,6 +66,29 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: 'Testing it on voice agents',
+        blocks: [
+          { type: 'p', text: 'I found that pattern while looking through the results, so I tested it on runs I hadn\'t used. I published the predictions and the code first, then ran the same rules on 16 public voice agent runs and the same 17 tasks:' },
+          {
+            type: 'table',
+            head: ['Agent', 'Calls', 'Passed'],
+            rows: [
+              ['Looked up first', '211', '157 (74%)'],
+              ['Skipped it', '21', '9 (43%)'],
+              ['Never opened', '40', '0'],
+            ],
+          },
+          { type: 'p', text: 'Both predictions held: skipping the check passed more often than never opening the account, and at least half as often as doing it properly. The first one is close to automatic, because these tasks can hardly pass without opening the account. Skipping also did clearly worse than a proper look-up here, which wasn\'t clear in the text runs.' },
+        ],
+      },
+      {
+        heading: 'The benchmark\'s own identity check misses it',
+        blocks: [
+          { type: 'p', text: 'The voice recordings also include the verdict of an AI classifier that the benchmark uses for identity checks. In 19 of those 21 calls, no proper look-up ever worked. The classifier marked 15 of them "succeeded", 3 "not needed" and only 1 "failed".' },
+          { type: 'p', text: 'Its reasoning often treats the username as proof, which the policy rules out. The classifier isn\'t shown the policy, and its instructions accept email, name and zip, "or other means". It isn\'t part of the pass score, but its numbers don\'t show whether an agent followed the identity rule.' },
+        ],
+      },
+      {
         heading: 'Changing orders without asking was rare',
         blocks: [
           { type: 'p', text: 'The policy also says the agent must list the details and get a yes before it changes anything. This rule mostly held. In four models from early 2025, the agent never raised the change in 15 of 1,355 passing chats that changed something. In the seven newer models it was 0 of 2,631.' },
@@ -77,7 +100,7 @@ export const articles: Article[] = [
         blocks: [
           { type: 'p', text: 'This is preliminary, and no person has checked the flagged chats yet. An AI model labelled 50 of them without seeing what my rules had said. It agreed with all 15 of the "never raised" cases. A looser rule I tried was wrong about half the time on its extra cases, so I don\'t rely on it.' },
           { type: 'p', text: 'A separate AI agent also recounted the identity results with its own script and got the same numbers. That catches counting mistakes. It doesn\'t replace a person reading the chats.' },
-          { type: 'p', text: 'I found the identity pattern while looking through the results. I hadn\'t planned to test it, so it needs new runs to confirm it. The customers are simulated too, and 29 chats is a small group.' },
+          { type: 'p', text: 'The groups that skipped the check are small: 29 chats and 21 calls. The customers are simulated, and I hadn\'t planned the classifier check in advance.' },
         ],
       },
       {
