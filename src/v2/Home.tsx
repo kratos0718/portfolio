@@ -410,7 +410,7 @@ export default function Home() {
                   <p className="v2-dim">{r.venue} · {r.authors}</p>
                   <p className="v2-paper-sum">{r.summary}</p>
                   <ul className="v2-tags">{r.tags.map(t => <li key={t}>{t}</li>)}</ul>
-                  {'url' in r && r.url && <a className="v2-more v2-mt" href={r.url} target="_blank" rel="noopener noreferrer">Read the paper (DOI) <FiArrowUpRight size={13} /></a>}
+                  {'url' in r && r.url && <a className="v2-more v2-mt" href={r.url} target="_blank" rel="noopener noreferrer">Read the paper{r.url.includes('doi.org') ? ' (DOI)' : ''} <FiArrowUpRight size={13} /></a>}
                 </div>
               </li>
             ))}

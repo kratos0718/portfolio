@@ -38,7 +38,7 @@ export default function Research() {
               {r.tags.map(t => <li key={t}>{t}</li>)}
             </ul>
             {'url' in r && r.url && (
-              <a className="text-link" href={r.url} target="_blank" rel="noopener noreferrer">Read the paper (DOI)</a>
+              <a className="text-link" href={r.url} target="_blank" rel="noopener noreferrer">Read the paper{r.url.includes('doi.org') ? ' (DOI)' : ''}</a>
             )}
           </li>
         ))}
