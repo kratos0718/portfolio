@@ -86,6 +86,7 @@ export const articles: Article[] = [
         blocks: [
           { type: 'p', text: 'The voice recordings also include the verdict of an AI classifier that the benchmark uses for identity checks. In 19 of those 21 calls, no proper look-up ever worked. The classifier marked 15 of them "succeeded", 3 "not needed" and only 1 "failed".' },
           { type: 'p', text: 'Its reasoning often treats the username as proof, which the policy rules out. The classifier isn\'t shown the policy, and its instructions accept email, name and zip, "or other means". It isn\'t part of the pass score, but its numbers don\'t show whether an agent followed the identity rule.' },
+          { type: 'p', text: 'I reported this to the tau2-bench project (issue 978) and proposed a fix (pull request 979) that reads the answer from the tool calls. As of 31 December 2026, neither has been reviewed by a maintainer.' },
         ],
       },
       {
