@@ -21,6 +21,78 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'qwen-tokenizer-changes-indian-text',
+    title: 'Qwen can\'t copy some Bengali letters exactly, so code edits can fail',
+    tagline: 'The text changes before the model reads it, and it looks the same on screen',
+    metaTitle: 'Qwen\'s tokenizer changes Bengali, Punjabi and Hindi text (Unicode NFC)',
+    metaDescription:
+      'Qwen\'s tokenizer applies Unicode NFC, which splits some Bengali, Assamese, Punjabi, Odia and Hindi letters in two. Exact matches then fail: 80 of 654 lines in Mastodon\'s Punjabi file can\'t be found by Qwen Code.',
+    keywords: ['Qwen', 'Qwen Code', 'tokenizer', 'Unicode NFC', 'Bengali', 'Punjabi', 'Hindi', 'Assamese', 'Odia', 'Indic languages', 'LLM', 'coding agents'],
+    published: '2027-01-01',
+    readingMinutes: 3,
+    data: 'https://github.com/kratos0718/tokenizer-copy-check',
+    sections: [
+      {
+        heading: 'Same on screen, different underneath',
+        blocks: [
+          { type: 'p', text: 'Some letters can be stored in two ways. Bengali য় can be one character, or the letter য followed by a dot. Both look the same, but a computer comparing them exactly says they are different.' },
+          { type: 'p', text: 'Qwen\'s tokenizer, the step that turns text into numbers for the model, first applies a Unicode standard called NFC. NFC usually joins characters. For a short list of letters it splits them instead:' },
+          {
+            type: 'table',
+            head: ['Letter', 'In the file', 'What Qwen gets'],
+            rows: [
+              ['Bengali য়', 'U+09DF', 'U+09AF U+09BC'],
+              ['Hindi ड़', 'U+095C', 'U+0921 U+093C'],
+              ['Punjabi ਸ਼', 'U+0A36', 'U+0A38 U+0A3C'],
+              ['Odia ଡ଼', 'U+0B5C', 'U+0B21 U+0B3C'],
+            ],
+          },
+          { type: 'p', text: 'This is NFC working as designed. But the model never sees which form your file used, so it can\'t give the same one back.' },
+          { type: 'p', text: 'The published tokenizers of Qwen2.5, Qwen3, Qwen3.5 and MiniMax M2 all do this. Gemma 4, gpt-oss, Llama 3.2 and DeepSeek V3.2 gave every test sentence back exactly.' },
+        ],
+      },
+      {
+        heading: 'Where it breaks',
+        blocks: [
+          { type: 'p', text: 'A coding agent changes a file by naming the old text and the new text. If the old text doesn\'t match the file exactly, the edit fails. Reading the file again doesn\'t help, because the model gets the same changed text.' },
+          { type: 'p', text: 'I took real translation files, passed each line through Qwen3.5\'s tokenizer and back, and gave the result to the matching code in Qwen Code, Qwen\'s own coding agent:' },
+          {
+            type: 'table',
+            head: ['File', 'Lines', 'Not found'],
+            rows: [
+              ['Mastodon, Punjabi', '654', '80'],
+              ['Excalidraw, Punjabi', '322', '52'],
+              ['Django, Bengali', '264', '51'],
+              ['Mastodon, Bengali', '377', '39'],
+              ['Mastodon, Hindi', '352', '12'],
+              ['Django, French', '223', '0'],
+              ['Mastodon, Telugu', '179', '0'],
+            ],
+          },
+          { type: 'p', text: 'With the original line, every edit was found. On a standard set of 1,012 translated sentences, 724 failed in Assamese and 609 in Bengali.' },
+        ],
+      },
+      {
+        heading: 'The fix',
+        blocks: [
+          { type: 'p', text: 'Compare the NFC form of both texts, then change the original file at that position. Don\'t convert the whole file, or you will change lines nobody asked to change. The same goes for checking quotes or scoring exact copies: convert both sides first, or a correct copy counts as wrong.' },
+          { type: 'p', text: 'I reported it to Qwen Code (issue 23556 in QwenLM/qwen-code). Their automated review agreed with the cause and marked it as a bug. The fix I proposed there finds every line in the table. As of 1 January 2027, no maintainer has confirmed it.' },
+        ],
+      },
+      {
+        heading: 'What this doesn\'t show',
+        blocks: [
+          { type: 'list', items: [
+            'No model was run. The test assumes a model that copies perfectly, so it shows what the tokenizer alone breaks.',
+            'Only Qwen Code\'s matching was tested. Other editors may behave differently.',
+            'Some programs that run Qwen skip the NFC step, which causes a different problem.',
+          ] },
+          { type: 'p', text: 'Claude, an AI model, did most of this work with me: it wrote the code, ran the checks and drafted this article. The code and all results are in the repository.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ai-agents-skip-identity-check',
     title: 'AI agents skipped the identity check. Most of them still passed',
     tagline: 'I checked 7,016 recorded chats from a well-known agent test against its own written rules',
