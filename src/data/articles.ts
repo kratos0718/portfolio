@@ -73,10 +73,29 @@ export const articles: Article[] = [
         ],
       },
       {
+        heading: 'Other coding agents have it too',
+        blocks: [
+          { type: 'p', text: 'On 2 January 2027 I ran the same kind of test on four more agents. Each one edited the lines that Qwen\'s tokenizer changes, using its own matching code:' },
+          {
+            type: 'table',
+            head: ['Agent', 'Lines', 'Right line found'],
+            rows: [
+              ['Cline, patch', '269', '269'],
+              ['Gemini CLI', '269', '226'],
+              ['OpenCode, edit', '269', '0'],
+              ['Cline, editor', '269', '0'],
+              ['Aider', '271', '0'],
+            ],
+          },
+          { type: 'p', text: 'Cline\'s patch tool gets them all because it compares NFC forms. In 3 cases, the other tools changed a look-alike line elsewhere in the file instead.' },
+          { type: 'p', text: 'OpenCode fixed this in its patch tool in December 2026, but only GPT-5 and newer use that tool. Every other model, Qwen included, gets the edit tool, which doesn\'t have the fix. I reported it (issue 78240 in anomalyco/opencode).' },
+        ],
+      },
+      {
         heading: 'The fix',
         blocks: [
           { type: 'p', text: 'Compare the NFC form of both texts, then change the original file at that position. Don\'t convert the whole file, or you will change lines nobody asked to change. The same goes for checking quotes or scoring exact copies: convert both sides first, or a correct copy counts as wrong.' },
-          { type: 'p', text: 'I reported it to Qwen Code (issue 23556 in QwenLM/qwen-code). Their automated review agreed with the cause and marked it as a bug. The fix I proposed there finds every line in the table. As of 1 January 2027, no maintainer has confirmed it.' },
+          { type: 'p', text: 'I reported it to Qwen Code (issue 23556 in QwenLM/qwen-code). Their automated review agreed with the cause and marked it as a bug. The fix I proposed there finds every line in the Qwen Code table. As of 2 January 2027, no maintainer has confirmed it.' },
         ],
       },
       {
@@ -84,7 +103,7 @@ export const articles: Article[] = [
         blocks: [
           { type: 'list', items: [
             'No model was run. The test assumes a model that copies perfectly, so it shows what the tokenizer alone breaks.',
-            'Only Qwen Code\'s matching was tested. Other editors may behave differently.',
+            'Only the matching code was run, not the whole agents. Some ask the model to try again after a failed edit.',
             'Some programs that run Qwen skip the NFC step, which causes a different problem.',
           ] },
           { type: 'p', text: 'Claude, an AI model, did most of this work with me: it wrote the code, ran the checks and drafted this article. The code and all results are in the repository.' },
